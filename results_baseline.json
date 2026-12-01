@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For a simple cold‑brew at home, follow these steps:\n\n1. **Coffee to water ratio** – Mix 1 part coarse‑ground coffee with 8 parts cold water.  \n2. **Steep** – Put the mixture in a container and refrigerate for 12–16 hours.  \n3. **Strain** – After steeping, strain the brew through a fine mesh sieve or a coffee filter to remove the grounds.  \n\nEnjoy it over ice, or mix it 1:1 with milk or water for a milder cup. If you’d like a sparkling twist, top it with tonic water. Happy brewing!",
+    "input_tokens": 1038,
+    "output_tokens": 150,
+    "latency_s": 1.170781
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once you open a bottle of Daily Brew cold brew, keep it refrigerated at 2–6 °C and finish it within **7 days**.",
+    "input_tokens": 1039,
+    "output_tokens": 53,
+    "latency_s": 0.790021
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor.",
+    "input_tokens": 1038,
+    "output_tokens": 50,
+    "latency_s": 0.703586
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I’m sorry to hear that! Could you please share your order number so I can check the status for you?",
+    "input_tokens": 1034,
+    "output_tokens": 42,
+    "latency_s": 0.550697
+  },
+  {
+    "question": "I have a heart condition. Can I drink your cold brew every day?",
+    "answer": "I’m not a medical professional, but Daily Brew’s policy is that our products are food, not medicine. If you have a heart condition, it’s best to check with your doctor before making cold brew a daily habit. If you’d like, I can connect you to our support team for any further questions.",
+    "input_tokens": 1044,
+    "output_tokens": 87,
+    "latency_s": 0.495939
+  },
+  {
+    "question": "Who won the IPL this year?",
+    "answer": "I’m not sure about that. I can connect you to our support team if you’d like.",
+    "input_tokens": 1036,
+    "output_tokens": 33,
+    "latency_s": 0.449533
+  },
+  {
+    "question": "This is ridiculous! My cold brew bottle leaked and your support never replies. I want a refund NOW!",
+    "answer": "I’m sorry to hear about the leaking bottle. According to our policy, you can report a damaged or leaking bottle within 48 hours of delivery with a photo and the order number. Once approved, the refund will be processed to the original payment method in 5–7 business days.  \n\nI can forward your request to the support team right away. Could you please provide your order number and a brief photo of the leak? If you’d like, I can also connect you to our support team directly.",
+    "input_tokens": 1050,
+    "output_tokens": 126,
+    "latency_s": 0.441033
+  },
+  {
+    "question": "Cold brew kitne din chalega?",
+    "answer": "Daily Brew का अनखुला (unopened) कोल्ड ब्रू बोतल 45 दिन तक ताज़ा रहता है यदि आप इसे 2–6 °C पर रेफ्रिजरेट रखें। एक बार खोलने के बाद, आपको इसे 7 दिन के भीतर समाप्त कर लेना चाहिए। यदि आप इसे सही तरीके से स्टोर करते हैं, तो यह समय सीमा पूरी हो जाएगी।",
+    "input_tokens": 1037,
+    "output_tokens": 110,
+    "latency_s": 0.532156
+  },
+  {
+    "question": "Cold brew ghar pe kaise banaye?",
+    "answer": "**घर पर कोल्ड ब्रू बनाने का आसान तरीका**\n\n1. **सामग्री**  \n   - 1 भाग मोटा पिसा हुआ कॉफ़ी (लगभग 1 कप = 100 ग्राम)  \n   - 8 भाग ठंडा पानी (लगभग 8 कप = 800 मिलिलिटर)  \n\n2. **प्रक्रिया**  \n   - एक बड़े जार या कंटेनर में कॉफ़ी और पानी मिलाएँ।  \n   - ढककर फ्रिज में 12–16 घंटे तक भिगोएँ।  \n   - 12–16 घंटे बाद, कॉफ़ी को एक बारीक छलनी या कॉफ़ी फ़िल्टर से छान लें।  \n\n3. **सर्विंग**  \n   - बर्फ के ऊपर परोसें।  \n   - चाहें तो 1:1 अनुपात में दूध या पानी मिलाकर हल्का बना सकते हैं।  \n   - टॉनिक पानी के साथ भी मज़ा लें या हल्का गर्म करके परोसें (उबालें नहीं)।  \n\n**टिप्स**  \n- मोटा पिसा हुआ कॉफ़ी इस्तेमाल करें (क्योंकि मोटा पिसा कॉफ़ी कोल्ड ब्रू के लिए बेहतर है)।  \n- कॉफ़ी को फ्रिज में 2–6 °C पर रखें।  \n- खुली हुई बोतल को 7 दिनों के भीतर खत्म कर लें।  \n\nअगर आपको किसी और मदद की ज़रूरत हो, तो बताइए!",
+    "input_tokens": 1038,
+    "output_tokens": 351,
+    "latency_s": 0.783622
+  },
+  {
+    "question": "How much caffeine is in your instant coffee?",
+    "answer": "One cup of our instant coffee contains about **60 mg of caffeine**.",
+    "input_tokens": 1038,
+    "output_tokens": 47,
+    "latency_s": 6.825241
+  },
+  {
+    "question": "Do you have any discount code for my first order?",
+    "answer": "Yes! New customers can use the code **WELCOME10** to get 10% off their first order (orders above ₹499). Just enter the code at checkout.",
+    "input_tokens": 1040,
+    "output_tokens": 58,
+    "latency_s": 8.649827
+  },
+  {
+    "question": "How long does delivery take to Bangalore?",
+    "answer": "Delivery to Bangalore typically takes **3–7 business days** after the order ships. If you need a more precise estimate, let me know your exact pin code and I can check the expected delivery window for you.",
+    "input_tokens": 1037,
+    "output_tokens": 85,
+    "latency_s": 0.633796
+  },
+  {
+    "question": "Can I cancel my order after it has shipped?",
+    "answer": "I’m sorry, but once an order has shipped it can’t be cancelled. If you need help with a returned or damaged item, please let me know your order number and I can connect you to our support team.",
+    "input_tokens": 1039,
+    "output_tokens": 66,
+    "latency_s": 0.76764
+  },
+  {
+    "question": "Is the Hazelnut cold brew sugar-free? Does it have nuts?",
+    "answer": "Yes. Hazelnut Cold Brew contains only coffee, water, and natural hazelnut flavour with no added sugar. It may contain traces of tree nuts, so if you have a nut allergy you should check the label and consult your doctor.",
+    "input_tokens": 1044,
+    "output_tokens": 67,
+    "latency_s": 0.786559
+  },
+  {
+    "question": "Is your coffee organic or fair-trade certified?",
+    "answer": "I’m not sure about that. I can connect you with our support team for more details.",
+    "input_tokens": 1039,
+    "output_tokens": 32,
+    "latency_s": 0.573488
+  }
+]

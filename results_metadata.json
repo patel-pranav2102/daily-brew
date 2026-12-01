@@ -1,0 +1,16 @@
+{
+  "run_id": "9fb2eb8f32f3f8f1a130bec6a0c8d7f380c5a54a7aa630d454f3a8d1a5dc398a",
+  "recorded_at_utc": "2026-12-01T14:26:29.192646+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "mock": false,
+  "prices_usd_per_m": [
+    0.17,
+    0.36
+  ],
+  "usd_inr": 88.0,
+  "price_source": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+  "price_checked_on": "2026-12-01",
+  "inputs_hash": "20543d9d77a1c505f8bd528ab3342d504f8ce16184f5ee6b4ad3da4202b02bf0",
+  "results_hash": "9fb2eb8f32f3f8f1a130bec6a0c8d7f380c5a54a7aa630d454f3a8d1a5dc398a"
+}

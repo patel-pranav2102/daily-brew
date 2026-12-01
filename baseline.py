@@ -1,5 +1,5 @@
 # baseline.py: the naive version. Sends the WHOLE knowledge base every time.
-# Only change vs. the starter: call_llm is imported from llm.py (provider plug-in).
+# Starter behavior preserved; provider import, file handling and timer plumbing updated.
 import glob, time, json
 from llm import call_llm
 
@@ -24,15 +24,17 @@ KNOWLEDGE BASE:
 
 def answer(question):
     kb = load_kb()
-    start = time.time()
+    start = time.perf_counter()
     text, tok_in, tok_out = call_llm(SYSTEM_PROMPT.format(kb=kb), question)
     return {"question": question, "answer": text,
             "input_tokens": tok_in, "output_tokens": tok_out,
-            "latency_s": round(time.time() - start, 2)}
+            "latency_s": round(time.perf_counter() - start, 6)}
 
 
 if __name__ == "__main__":
-    questions = [q.strip() for q in open("eval/questions.txt", encoding="utf-8") if q.strip()]
+    with open("eval/questions.txt", encoding="utf-8") as source:
+        questions = [q.strip() for q in source if q.strip()]
     results = [answer(q) for q in questions]
-    json.dump(results, open("results_baseline.json", "w"), indent=2, ensure_ascii=False)
+    with open("results_baseline.json", "w", encoding="utf-8") as destination:
+        json.dump(results, destination, indent=2, ensure_ascii=False)
     print("done:", len(results), "questions")

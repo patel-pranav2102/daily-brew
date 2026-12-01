@@ -41,7 +41,8 @@ _ENTRY = re.compile(r"id:\s*(?P<id>\S+)\s*\n\s*topic:\s*(?P<topic>.+?)\s*\n\s*te
 def load_entries(kb_dir=KB_DIR):
     entries = []
     for p in sorted(glob.glob(os.path.join(kb_dir, "*.md"))):
-        m = _ENTRY.search(open(p, encoding="utf-8").read())
+        with open(p, encoding="utf-8") as source:
+            m = _ENTRY.search(source.read())
         if not m:
             raise ValueError(f"Malformed KB file (need id/topic/text): {p}")
         entries.append({"id": m["id"], "topic": m["topic"], "text": " ".join(m["text"].split())})

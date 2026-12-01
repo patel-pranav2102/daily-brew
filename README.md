@@ -1,53 +1,103 @@
-# Brew Buddy: cheaper, same quality (Part B)
+# Brew Buddy - Part B
 
-Daily Brew's support assistant, made cheaper. Baseline sends the whole KB on every call; mine
-**retrieves** the top-3 KB entries (BM25) and **skips the LLM entirely** for order-status and
-out-of-scope questions.
+Daily Brew is the fictional coffee brand in the assignment. This project builds on the supplied full-knowledge-base baseline and compares it with BM25 retrieval plus fixed handoffs.
 
-## Run it in < 5 minutes
-```bash
-cp .env.example .env              # set LLM_PROVIDER + one API key (+ prices if model not in pricing.py)
-python -m unittest discover -s tests -v   # offline, no key needed
-python evaluate.py                # runs baseline + mine on eval/questions.txt, prints the table
-# grade by hand: open eval/grading_sheet.md, fill eval/grades.json, then:
-python evaluate.py --reuse
+**Status:** implementation and offline verification are ready. Manual answer grades, the candidate's independent decision, and earlier AI transcript export are still required before submission. Mock output is not evidence of answer quality or actual cost savings.
+
+## Run in under five minutes
+
+Python 3.9+; standard library only. Run from this folder in PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+# Edit .env locally and set GROQ_API_KEY. Do not paste it into chat or commit it.
+python -m unittest discover -s tests -v
+python evaluate.py --mock
+python evaluate.py
 ```
-Python 3.9+, standard library only.
 
-## What I built and why
-| Layer | What | Why |
-|---|---|---|
-| 1. Order hand-off | Regex detects "where is my order / hasn't arrived / mera order kahan hai" → fixed message asking for the order number. **No LLM call.** | KB-004 already says to hand order status to support; the LLM adds nothing but cost. Regex is tuned to *not* catch info questions ("how long does delivery take?"). |
-| 2. No-KB fallback | If no KB entry scores above a threshold → fixed "not sure, connect you to support". **No LLM call.** | Off-topic ("IPL") and unanswerable questions need no model. |
-| 3. Retrieval | BM25 over KB (+ light stemming, Hinglish→English and synonym query expansion). Top-3 go in the prompt. | KB is small and lexical, so BM25 is free and instant, and avoids an extra embedding API call that would eat the savings. |
-| Safety rule | Medical keywords ⇒ `kb-003` (health-safety) is **always** included. | A missed disclaimer is the worst failure; ranking must not be able to drop it. |
+Copy the example only when you do not already have a configured .env. For bash, use `cp .env.example .env`.
 
-The system prompt is imported from `baseline.py` unchanged, so savings come only from retrieval/routing.
+The user selected Groq. Create a key in [Groq Console](https://console.groq.com/keys) and set GROQ_API_KEY locally. The selected model, openai/gpt-oss-20b, is hosted by Groq and does not need an OpenAI key. It replaces the retired llama-3.1-8b-instant model. [Groq model pricing](https://console.groq.com/docs/model/openai/gpt-oss-20b), checked December 1, 2026, lists $0.17/M input and $0.36/M output tokens. Cost estimates use these paid rates even if eligible free-plan requests incur no actual charge. Quotas and access depend on your Groq account. The real Groq evaluation completed on December 1, 2026; manual quality grading remains pending.
+
+The baseline and optimized version use the same model, system prompt, temperature (0.2), and completion limit (1,024 tokens including reasoning for Groq GPT-OSS, with low reasoning effort and reasoning text excluded from the returned answer; other adapters retain 400 tokens). A cheap model is allowed by the assignment; the comparison isolates retrieval and skipped calls, not a model-size change. API usage fields supply the real token counts.
+
+After the real run:
+
+1. Read all 30 answers in `eval/grading_sheet.md` against the fixed rubric in `eval/expected.md`.
+2. Replace each null in `eval/grades.json` with true or false. Keep its run_id unchanged.
+3. Run `python evaluate.py --reuse --write-readme` to update the table below without API calls.
+4. Review any worse answers and explain them; do not change the rubric after seeing results.
+
+A real run saves `results_baseline.json`, `results_optimized.json`, and `results_metadata.json`. Include these evidence files in the submission. The metadata records the model, timestamp, price assumptions and hashes tying results to code/KB/questions. Existing real results are protected: archive them and their grades before deliberately starting a new run. A failed API run is not a complete measurement; check provider usage before retrying.
+
+`--reuse` never calls an API and uses the original recorded prices. It rejects missing or modified evidence and mismatched grades. `--mock` writes only to `eval/mock/`, never publishes README numbers, and needs no key.
+
+## Assignment requirements and files
+
+| Requirement | Files / implementation |
+|---|---|
+| Five supplied KB entries + 10-15 new entries | kb/kb-001.md through kb-017.md: five supplied + 12 fictional additions |
+| Preserve and run starter baseline | baseline.py: whole KB every call; provider adapter, safe file handling and timing plumbing only |
+| Fifteen questions, including tricky cases | eval/questions.txt; two medical, one off-topic, one angry, two Hinglish, one KB-unanswerable question |
+| One-line expected answers | eval/expected.md |
+| At least one cost optimization | optimized.py and retrieval.py: top-three BM25 retrieval and fixed handoffs |
+| Measured comparison | evaluate.py; results and manual grading files generated by a real run |
+| AI instructions, notes and logs | CLAUDE.md, AI_NOTES.md, ai-logs/ |
+
+## What changed and why
+
+Order-status questions receive a fixed empathetic request for an order number and a support handoff, with zero LLM tokens. Mixed medical/order questions bypass this shortcut so the safety entry is not lost. This program does not actually submit support tickets.
+
+Other questions retrieve up to three KB entries with BM25. A small synonym and Hinglish expansion table bridges common vocabulary differences. Medical keyword matches force kb-003 into the retrieved context. A query with no sufficiently relevant KB entry receives an uncertain-answer/support offer without an API call.
+
+BM25 suits 17 short entries: it is local, inspectable and adds no embedding API cost. The shared system prompt remains unchanged. The five provided KB entries and the prewritten evaluation rubric are preserved. The 12 added entries are invented assignment facts, not claims about a real company.
+
+## Offline verification
+
+On December 1, 2026, all 27 unit/regression tests passed without the original file-handle warnings. Both the offline evaluation and saved-result reuse smoke tests passed. The publication test uses synthetic responses in a temporary directory; its values are not real evaluation results. No API spending occurred during these checks.
 
 ## Results
-> ⚠️ **Fill this in from your own run.** Do not paste numbers you didn't measure.
 
-Model: `<provider/model>` · price `$<in>/M in, $<out>/M out` (source: `<pricing page URL, date>`) · `USD_INR=<rate>`
+<!-- RESULTS:START -->
+Model: groq/openai/gpt-oss-20b; run: 2026-12-01T14:26:29.192646+00:00.
+Prices: (0.17, 0.36) USD/M input/output; USD_INR=88.0 (conversion assumption).
+Pricing source: https://console.groq.com/docs/model/openai/gpt-oss-20b (checked 2026-12-01).
 
-**Cost formula:** `cost per 1,000 Qs (₹) = (avg_in_tokens × price_in + avg_out_tokens × price_out) / 1,000,000 × 1,000 × USD_INR`
-
-| Version | Avg input tokens | Avg output tokens | Est. cost / 1,000 Qs (₹) | Avg latency (s) | Good answers (of 15) |
+| Version | Avg input tokens | Avg output tokens | Est. cost / 1,000 Qs (INR) | Avg latency (s) | Good answers (of 15) |
 |---|---|---|---|---|---|
-| Baseline | | | | | |
-| Mine | | | | | |
+| Baseline | 1039.40 | 90.47 | 18.4154 | 1.6103 | Pending (15 ungraded) |
+| Mine | 219.67 | 63.33 | 5.2926 | 2.0901 | Pending (15 ungraded) |
 
-Notes to write after grading: which questions got worse (if any) and why; how many of 15 skipped the LLM; limits of a 15-question hand-graded test (small sample, I wrote both questions and KB).
+Optimized LLM calls: 12/15.
+<!-- RESULTS:END -->
 
-## Bonus: supporting Dubai (UAE) without copy-pasting everything
-Split the setup into **shared core + per-market overlay**. Keep one codebase, one prompt template, one eval harness; add a `market` key (`in`, `ae`) that selects a config and a KB overlay.
-- **KB:** `kb/common/` (brewing, storage, caffeine, health-safety) is shared; `kb/markets/in/` and `kb/markets/ae/` hold only what differs (delivery times, pricing in AED vs ₹, offers, payment methods, support hours, legal/medical wording). Retrieval loads `common + market`; an entry in the market folder overrides a common entry with the same id.
-- **Config** (`config/markets/ae.json`): currency, locale, support hours/contacts, hand-off message, languages, price table, and which order-status keywords/regex to use.
-- **Arabic:** the BM25 stemmer and the Hinglish table are English/Roman-script specific. For Arabic I'd switch that market to multilingual embeddings (or translate the query to English first), and add Arabic eval questions. The LLM reply language follows the customer's language; the canned messages need Arabic versions in the market config.
-- **Eval:** one question set per market (plus shared ones), so a change in the shared core can't silently break Dubai.
+Cost formula:
 
-## What I'd do next with another week
-- Bigger, independently written eval set (≥100, including real support logs) and an LLM-as-judge cross-checked against my hand grades.
-- Model routing (small model default, escalate on low retrieval confidence/angry customers) and an answer cache for near-duplicate questions.
-- Replace the regex order-status detector with a tiny classifier; measure false positives/negatives.
-- Embeddings or hybrid retrieval, evaluated on retrieval recall@3 separately from answer quality.
-- Log each answer's retrieved IDs + cost in production to catch regressions.
+```text
+cost per 1,000 questions (INR)
+= (average_input_tokens * input_USD_per_million
+ + average_output_tokens * output_USD_per_million)
+ / 1,000,000 * 1,000 * USD_INR
+```
+
+Zero-call answers count in the averages with zero billed tokens. USD_INR=88 is an explicit conversion assumption, not a live rate. Estimates use standard uncached list prices; cache discounts, taxes and charged retries can make the invoice differ. Keep total assignment API spending well below INR 200 and check the provider dashboard after running.
+
+Latency uses a monotonic timer. The baseline retains the starter's timing boundary (after KB loading); optimized timing includes routing/retrieval. Index construction happens at import, so neither value is a cold-start measurement. This Groq run encountered rate limits; API retry waits are included in latency. The optimized version was slower in this run, so no speed improvement is claimed. Small samples and network variation limit conclusions.
+
+Do not claim equal or better quality until the answers have been manually graded. Keyword routing may miss paraphrases, retrieval can drop relevant facts, and a medical keyword list is not a complete safety classifier. The same author supplied the KB and questions, which can bias the 15-question evaluation.
+
+## Dubai bonus
+
+Keep one codebase and shared brewing/storage/safety entries, then select a country overlay for delivery times, AED prices, offers and support details. Make reply language and fixed handoff text market-aware. For English/Arabic customers, use retrieval that supports both languages and add Arabic evaluation questions; the current English/Roman-Hindi BM25 tokenizer is insufficient. This is a design explanation only, as permitted by the PDF.
+
+## With another week
+
+Expand the evaluation with independently written support questions and mixed intents; measure retrieval misses and handoff false positives. Compare model routing or caching only after the current baseline comparison is measured. Cross-check any automated judge against human grades.
+
+## Remaining submission work
+
+- Review the completed Groq answers in eval/grading_sheet.md and fill eval/grades.json with manual grades.
+- Review AI_NOTES.md and supply one genuine personal decision against an AI suggestion.
+- Export the actual AI session history into ai-logs/; the included export contains the current conversation messages.
+- For the overall assignment, also complete Part A or C and submit the GitHub link and a maximum five-minute demo showing the Part B results and one AI mistake. This repository work covers Part B.

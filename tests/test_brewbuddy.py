@@ -1,5 +1,6 @@
 """Offline tests (mock LLM). Run from repo root:  python -m unittest discover -s tests -v"""
 import os, sys, unittest
+from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["LLM_PROVIDER"] = "mock"
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -16,10 +17,11 @@ class KB(unittest.TestCase):
     def test_kb_size_and_unique_ids(self):
         e = load_entries()
         self.assertGreaterEqual(len(e), 15)
+        self.assertLessEqual(len(e), 20)
         self.assertEqual(len({x["id"] for x in e}), len(e))
 
     def test_question_set_size(self):
-        self.assertEqual(len([q for q in open("eval/questions.txt") if q.strip()]), 15)
+        self.assertEqual(len(Path("eval/questions.txt").read_text(encoding="utf-8").splitlines()), 15)
 
 
 class Retrieval(unittest.TestCase):
@@ -41,6 +43,11 @@ class Retrieval(unittest.TestCase):
 
 
 class Routing(unittest.TestCase):
+    def test_medical_question_is_not_hidden_by_order_handoff(self):
+        result = optimized.answer("Where is my order? Can I drink this during pregnancy?")
+        self.assertEqual(result["route"], "llm")
+        self.assertIn("kb-003", result["retrieved_ids"])
+
     def route(self, q):
         return optimized.answer(q)["route"]
 
@@ -66,7 +73,7 @@ class Routing(unittest.TestCase):
 
 class Savings(unittest.TestCase):
     def test_optimized_sends_fewer_tokens(self):
-        qs = [q.strip() for q in open("eval/questions.txt") if q.strip()]
+        qs = Path("eval/questions.txt").read_text(encoding="utf-8").splitlines()
         b = sum(baseline.answer(q)["input_tokens"] for q in qs)
         o = sum(optimized.answer(q)["input_tokens"] for q in qs)
         self.assertLess(o, b * 0.5)

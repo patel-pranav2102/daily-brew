@@ -1,35 +1,35 @@
-# AI_NOTES.md
+# AI notes - evidence from the Part B correction session
 
-> ⚠️ TEMPLATE: fill this in with **real** things from your own sessions. Reviewers will ask about each one in the live round,
-> so only write what actually happened and that you can explain. Delete this box when done.
+These observations were identified by the assistant while reviewing the earlier AI-generated starter. The candidate should verify and understand them before submission; this document does not claim the candidate personally discovered them.
 
-## 3 places the AI got something wrong or sub-optimal
+## 1. Example configuration did not match the loader
 
-### 1. <short title>
-- **What the AI did:**
-- **How I caught it** (test, reading the diff, an eval question, token numbers that looked off...):
-- **Fix:**
+**What the AI produced:** .env.example put an inline comment after LLM_PROVIDER=groq, but the loader kept that comment in the value. The resulting provider name was invalid.
 
-### 2. <short title>
-- **What the AI did:**
-- **How I caught it:**
-- **Fix:**
+**How it was caught:** source review compared the example with the split-on-equals loader.
 
-### 3. <short title>
-- **What the AI did:**
-- **How I caught it:**
-- **Fix:**
+**Fix:** the loader now handles comments and quoted values, preserves existing environment overrides, and accepts a UTF-8 BOM. A regression test checks all these cases. The example selects OpenAI as requested.
 
-## 1 decision I made against the AI's suggestion
-- **AI suggested:**
-- **I chose:**
-- **Why:**
+## 2. Order routing bypassed medical context
 
----
-### Prompts to jog your memory (candidates to look for in your logs)
-- Retrieval missing Hinglish or synonym questions (e.g. "kitne din chalega" scoring zero).
-- Order-status regex matching info questions ("how long does delivery take?") or missing "hasn't arrived".
-- Token counts estimated instead of read from the API's `usage` field.
-- Price per million tokens hallucinated or out of date.
-- Changing the system prompt in the optimized version (makes the comparison unfair).
-- Medical question not getting the safety entry when retrieval score was low.
+**What the AI produced:** order-status matching returned immediately before medical retrieval. A message such as "Where is my order? Can I drink this during pregnancy?" never reached the safety entry.
+
+**How it was caught:** review of the branch order and a regression case combining both intents.
+
+**Fix:** medical keyword matches bypass the fixed order shortcut and include kb-003 in the model context. The regression test checks the route and retrieved ID. This remains a keyword safeguard, not proof of complete medical safety.
+
+## 3. Reusing evaluation results could call the API or misreport evidence
+
+**What the AI produced:** --reuse silently generated new answers if a saved file was absent, used the currently configured prices for old results, and accepted grades without checking their length or run association.
+
+**How it was caught:** source inspection of run_or_load, summarize and the grade-loading path.
+
+**Fix:** reuse requires saved evidence, preserves recorded model/prices, checks code/KB/question and result hashes, and validates grades against the run. Mock output is isolated and cannot update the README. Regression tests check missing reuse files, invalid grades, token data and cost arithmetic.
+
+## One decision made by the candidate against an AI suggestion
+
+**Pending candidate input.** Describe an actual suggestion you rejected, what you chose, and why. Selecting OpenAI after being offered provider choices is not by itself a disagreement with an AI recommendation. Do not invent a personal decision.
+
+## Supporting evidence
+
+See tests/test_evaluation.py, tests/test_brewbuddy.py and the message export in ai-logs/. Add the earlier project-generation session export before submission if available. These notes document concrete code corrections; real answer-quality and cost claims require the API evaluation.
