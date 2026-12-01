@@ -90,6 +90,33 @@ class Configuration(unittest.TestCase):
                     pricing.get_prices()
 
 class Evaluation(unittest.TestCase):
+    def test_interrupted_run_resumes_without_repeating_completed_answers(self):
+        cwd = Path.cwd()
+        qs = [f"question {i}" for i in range(15)]
+        def answer(q):
+            return {"question": q, "answer": "fixture", "input_tokens": 10,
+                    "output_tokens": 5, "latency_s": 0.1, "route": "llm", "retrieved_ids": []}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "eval").mkdir()
+            try:
+                with patch.object(evaluate, "ROOT", root), patch.object(evaluate, "load_inputs", return_value=(qs, dict(enumerate(["expected"] * 15, 1)))), patch.object(evaluate, "inputs_hash", return_value="fixture"):
+                    with patch.object(llm, "PROVIDER", "groq"), patch.object(evaluate, "get_prices", return_value=(0.17, 0.36)), patch.object(evaluate, "usd_inr", return_value=88), patch.dict(os.environ, {"PRICE_SOURCE": "fixture", "PRICE_CHECKED_ON": "2026-12-01"}):
+                        with patch.object(evaluate.baseline, "answer", side_effect=answer) as base, patch.object(evaluate.optimized, "answer", side_effect=RuntimeError("interrupted")), patch("sys.argv", ["evaluate.py"]):
+                            with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                                evaluate.main()
+                            self.assertEqual(base.call_count, 1)
+                        checkpoint = evaluate.read_json(root / "results_checkpoint.json")
+                        self.assertEqual(len(checkpoint["results"]["baseline"]), 1)
+                        with patch.object(evaluate.baseline, "answer", side_effect=answer) as base, patch.object(evaluate.optimized, "answer", side_effect=answer) as opt, patch("sys.argv", ["evaluate.py", "--resume"]):
+                            evaluate.main()
+                            self.assertEqual(base.call_count, 14)
+                            self.assertEqual(opt.call_count, 15)
+                        self.assertFalse((root / "results_checkpoint.json").exists())
+                        self.assertTrue(evaluate.read_json(root / "results_metadata.json")["resumed"])
+            finally:
+                os.chdir(cwd)
+
     def test_cost_averages_include_zero_call_routes(self):
         rows = [{"input_tokens": 1000, "output_tokens": 100, "latency_s": 2},
                 {"input_tokens": 0, "output_tokens": 0, "latency_s": 0, "llm_called": False}]

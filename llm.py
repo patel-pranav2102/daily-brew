@@ -32,11 +32,22 @@ DEFAULT_MODELS = {
 MODEL = os.getenv("LLM_MODEL") or DEFAULT_MODELS.get(PROVIDER, "")
 MAX_OUTPUT_TOKENS = 400
 TEMPERATURE = 0.2
+_METRICS = {"http_attempts": 0, "retry_wait_s": 0.0}
+
+
+def reset_metrics():
+    _METRICS.update(http_attempts=0, retry_wait_s=0.0)
+
+
+def request_metrics():
+    return dict(_METRICS)
 
 
 def _post(url, headers, body, retries=5):
+    reset_metrics()
     data = json.dumps(body).encode("utf-8")
     for attempt in range(retries):
+        _METRICS["http_attempts"] += 1
         req = urllib.request.Request(url, data=data, headers={
             "Content-Type": "application/json", "User-Agent": "BrewBuddy/1.0", **headers})
         try:
@@ -51,7 +62,9 @@ def _post(url, headers, body, retries=5):
                 except (TypeError, ValueError):
                     delay = 10.0
                 e.close()
+                wait_start = time.perf_counter()
                 time.sleep(min(60, max(1, delay) + attempt * 2))
+                _METRICS["retry_wait_s"] += time.perf_counter() - wait_start
                 continue
             e.close()
             raise RuntimeError(f"{PROVIDER} HTTP {e.code}: {detail[:300]}")

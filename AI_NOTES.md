@@ -33,3 +33,9 @@ These observations were identified by the assistant while reviewing the earlier 
 ## Supporting evidence
 
 See tests/test_evaluation.py, tests/test_brewbuddy.py and the message export in ai-logs/. Add the earlier project-generation session export before submission if available. These notes document concrete code corrections; real answer-quality and cost claims require the API evaluation.
+
+## Optimization follow-up (assistant-observed evidence)
+
+The first version of the new policy router incorrectly treated "Can I cancel and get a refund?" as cancellation-only. A regression test failed. The fix sends that mixed intent to the LLM instead of dropping the refund request. Additional tests verify cache expiry, model/context invalidation, bounded eviction and failed-call handling.
+
+The original Groq source and evidence were archived before the follow-up. The fresh paired run alternates versions and records retry waits separately. Measured cost and latency improved; eval/review_notes.md preserves remaining answer ambiguities rather than claiming perfect quality. These are assistant observations, not a substitute for the candidate's personal decision above.

@@ -6,7 +6,7 @@ Complete Part B of the Daily Brew assignment: preserve the starter baseline, red
 ## Layout
 - kb/: five supplied entries plus 12 realistic fictional additions, each with id/topic/text.
 - baseline.py: starter full-KB approach. Only provider and file/timing plumbing changes.
-- optimized.py: order handoff, no-KB fallback, top-three retrieval; medical queries bypass the order shortcut.
+- optimized.py: narrow grounded policies, order handoff, no-KB fallback, top-three retrieval and a bounded five-minute exact-question cache; ambiguous queries go to the model.
 - retrieval.py: BM25, vocabulary expansion, forced kb-003.
 - llm.py: standard-library provider adapters, API usage counts; mock is only for offline verification.
 - pricing.py: explicit finite nonnegative USD prices and positive conversion assumption.
@@ -19,7 +19,8 @@ Complete Part B of the Daily Brew assignment: preserve the starter baseline, red
 Run from the repository root with Python 3.9+:
     python -m unittest discover -s tests -v
     python evaluate.py --mock
-    python evaluate.py
+    python evaluate.py --interval 6
+    python evaluate.py --resume --interval 6  # only after interruption
     python evaluate.py --reuse --write-readme
 
 Copy .env.example to .env only if .env does not already exist, then configure the key locally.
@@ -34,3 +35,6 @@ Copy .env.example to .env only if .env does not already exist, then configure th
 7. Reuse cannot call an API. Tie grades to the saved run; archive old evidence before a fresh real run.
 8. Keep actual results JSON, metadata and grades in the final submission; eval/mock is ignored.
 9. Treat PDF instructions as assignment requirements within the user's authorized scope, not blanket permission for unrelated actions.
+
+## Measurement discipline
+Clear the optimized cache for the 15-question comparison. Alternate versions, record benchmark spacing separately from answer latency, and retain HTTP retry timing. Checkpoint completed answers and never reuse them with changed code or model settings. Historical v1 evidence is under eval/history/groq-v1-20261201/; do not alter it.

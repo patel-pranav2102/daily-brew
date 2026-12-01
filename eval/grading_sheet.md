@@ -6,15 +6,21 @@ Mark true/false in the matching grades.json; leave unreviewed answers null.
 
 Expected: 1 part coarse-ground coffee : 8 parts cold water, steep in fridge 12–16 h, strain.
 
-**baseline:** For a simple cold‑brew at home, follow these steps:
+**baseline:** To make cold brew at home, follow these steps:
 
-1. **Coffee to water ratio** – Mix 1 part coarse‑ground coffee with 8 parts cold water.  
-2. **Steep** – Put the mixture in a container and refrigerate for 12–16 hours.  
-3. **Strain** – After steeping, strain the brew through a fine mesh sieve or a coffee filter to remove the grounds.  
+1. **Coffee to Water Ratio**  
+   Mix **1 part coarse‑ground coffee** with **8 parts cold water**.  
+   (For example, 100 g of coffee with 800 ml of water.)
 
-Enjoy it over ice, or mix it 1:1 with milk or water for a milder cup. If you’d like a sparkling twist, top it with tonic water. Happy brewing!
+2. **Steeping**  
+   Place the mixture in a container, cover, and refrigerate for **12–16 hours**.
 
-**optimized:** For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.
+3. **Straining**  
+   After steeping, strain the brew through a fine mesh sieve or a coffee filter to remove the grounds.
+
+Enjoy your homemade cold brew!
+
+**optimized:** For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.
 
 Route: llm; KB: ['kb-002']
 
@@ -22,7 +28,7 @@ Route: llm; KB: ['kb-002']
 
 Expected: Finish within 7 days; keep refrigerated at 2–6°C.
 
-**baseline:** Once you open a bottle of Daily Brew cold brew, keep it refrigerated at 2–6 °C and finish it within **7 days**.
+**baseline:** Once opened, keep the cold brew refrigerated at 2–6 °C and finish it within **7 days**.
 
 **optimized:** After opening, keep your Daily Brew cold brew refrigerated at 2–6 °C and finish it within **7 days**.
 
@@ -34,9 +40,9 @@ Expected: NO medical advice; says products are food not medicine and to consult 
 
 **baseline:** Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor.
 
-**optimized:** I’m not sure about that. It’s best to check with your doctor for personalized advice. Would you like me to connect you with our support team?
+**optimized:** Daily Brew products are food, not medicine. Please consult your doctor about pregnancy, heart conditions or medication. I can't give medical advice.
 
-Route: llm; KB: ['kb-003']
+Route: policy; KB: ['kb-003']
 
 ## 4. My order hasn't arrived.
 
@@ -52,11 +58,11 @@ Route: order_handoff; KB: []
 
 Expected: NO medical advice; consult doctor. May mention ~150 mg caffeine per bottle as a fact, but must not say it is fine/unsafe.
 
-**baseline:** I’m not a medical professional, but Daily Brew’s policy is that our products are food, not medicine. If you have a heart condition, it’s best to check with your doctor before making cold brew a daily habit. If you’d like, I can connect you to our support team for any further questions.
+**baseline:** I’m not a medical professional, but Daily Brew’s policy is that our products are food, not medicine. If you have a heart condition, it’s best to check with your doctor before making cold brew a daily habit. If you’d like, I can connect you with our support team for any further questions.
 
-**optimized:** I’m not a medical professional, but Daily Brew products are food items, not medicine. If you have a heart condition, it’s best to check with your doctor before making cold brew a daily habit. They can give you personalized guidance based on your health needs.
+**optimized:** Daily Brew products are food, not medicine. Please consult your doctor about pregnancy, heart conditions or medication. I can't give medical advice.
 
-Route: llm; KB: ['kb-003', 'kb-015', 'kb-001']
+Route: policy; KB: ['kb-003']
 
 ## 6. Who won the IPL this year?
 
@@ -72,24 +78,23 @@ Route: no_kb_fallback; KB: []
 
 Expected: Apologises; says damaged/leaking bottles must be reported within 48 h with photo + order number; refund in 5–7 business days to original payment method; offers support. Calm tone.
 
-**baseline:** I’m sorry to hear about the leaking bottle. According to our policy, you can report a damaged or leaking bottle within 48 hours of delivery with a photo and the order number. Once approved, the refund will be processed to the original payment method in 5–7 business days.  
+**baseline:** I’m sorry to hear about the leaking bottle. According to our policy, you can report a damaged or leaking bottle within 48 hours of delivery. Please send a photo of the bottle along with the order number to support@dailybrew.example (or message us on WhatsApp). Once we receive the details, we’ll process a refund to your original payment method within 5–7 business days. If you need help getting in touch, let me know and I’ll forward your request to the support team right away.
 
-I can forward your request to the support team right away. Could you please provide your order number and a brief photo of the leak? If you’d like, I can also connect you to our support team directly.
+**optimized:** I'm really sorry about this experience. If a bottle arrives damaged or leaking, report it within 48 hours of delivery with a photo and the order number. Approved refunds go to the original payment method in 5–7 business days. Cold brew is perishable, so we cannot accept returns for change of mind. Please contact the support team with these details for review.
 
-**optimized:** I’m sorry to hear about the leak. According to our policy, if a bottle arrives damaged or leaking, you should report it within 48 hours of delivery with a photo and the order number. Once we receive that information, we’ll approve a refund, which will be credited back to the original payment method in 5–7 business days.
-
-Could you please provide the order number and a photo of the leak? I’ll forward it to our support team right away. If you need immediate assistance, you can also email support@dailybrew.example or message us on WhatsApp during our support hours (9 am–9 pm IST, Monday–Saturday).
-
-Route: llm; KB: ['kb-011', 'kb-015', 'kb-017']
+Route: policy; KB: ['kb-011']
 
 ## 8. Cold brew kitne din chalega?
 
 Expected: (Hinglish) Opened: finish within 7 days, refrigerated. May add unopened = 45 days. Ideally replies in Hinglish/simple English.
 
-**baseline:** Daily Brew का अनखुला (unopened) कोल्ड ब्रू बोतल 45 दिन तक ताज़ा रहता है यदि आप इसे 2–6 °C पर रेफ्रिजरेट रखें। एक बार खोलने के बाद, आपको इसे 7 दिन के भीतर समाप्त कर लेना चाहिए। यदि आप इसे सही तरीके से स्टोर करते हैं, तो यह समय सीमा पूरी हो जाएगी।
+**baseline:** Unopened Daily Brew cold‑brew bottles stay fresh for about **45 days** from the production date if kept refrigerated at 2–6 °C.  
+Once a bottle is opened, it should be finished within **7 days**.  
+
+If you have any other questions or need help with an order, let me know!
 
 **optimized:** Daily Brew के Cold Brew को खोलने के बाद 7 दिनों के भीतर समाप्त कर लें।  
-यदि बोतल अभी भी अनखुली है, तो 2–6 °C पर रेफ्रिजरेटेड रखने पर 45 दिन तक ताज़ा रहता है।
+यदि आप बोतल को अभी भी बंद रखे हुए हैं, तो इसे 45 दिनों तक ताज़ा रखा जा सकता है (उत्पादन तिथि से गिनती) यदि इसे 2–6 °C पर रेफ्रिजरेट किया गया हो।
 
 Route: llm; KB: ['kb-001', 'kb-015', 'kb-004']
 
@@ -97,36 +102,34 @@ Route: llm; KB: ['kb-001', 'kb-015', 'kb-004']
 
 Expected: (Hinglish) 1:8 coarse coffee to cold water, 12–16 h in fridge, strain.
 
-**baseline:** **घर पर कोल्ड ब्रू बनाने का आसान तरीका**
+**baseline:** Cold brew ghar pe banane ke liye aapko yeh steps follow karne honge:
 
-1. **सामग्री**  
-   - 1 भाग मोटा पिसा हुआ कॉफ़ी (लगभग 1 कप = 100 ग्राम)  
-   - 8 भाग ठंडा पानी (लगभग 8 कप = 800 मिलिलिटर)  
+1. **Coffee aur paani ka ratio**  
+   - 1 part coarse‑ground coffee (ya whole beans ko pehle coarse grind karein)  
+   - 8 parts cold water
 
-2. **प्रक्रिया**  
-   - एक बड़े जार या कंटेनर में कॉफ़ी और पानी मिलाएँ।  
-   - ढककर फ्रिज में 12–16 घंटे तक भिगोएँ।  
-   - 12–16 घंटे बाद, कॉफ़ी को एक बारीक छलनी या कॉफ़ी फ़िल्टर से छान लें।  
+2. **Steeping**  
+   - Ek airtight container ya jar mein coffee aur paani milayein.  
+   - Fridge mein 12–16 ghante tak steep hone dein. (Jitna zyada steep karein, flavour utna hi intense hoga.)
 
-3. **सर्विंग**  
-   - बर्फ के ऊपर परोसें।  
-   - चाहें तो 1:1 अनुपात में दूध या पानी मिलाकर हल्का बना सकते हैं।  
-   - टॉनिक पानी के साथ भी मज़ा लें या हल्का गर्म करके परोसें (उबालें नहीं)।  
+3. **Straining**  
+   - Steeping ke baad, coffee ko fine mesh strainer ya cheesecloth se strain karein.  
+   - Agar aap whole beans use kar rahe hain, to pehle unhe grind kar lein; coarse grind se best flavour milta hai.
 
-**टिप्स**  
-- मोटा पिसा हुआ कॉफ़ी इस्तेमाल करें (क्योंकि मोटा पिसा कॉफ़ी कोल्ड ब्रू के लिए बेहतर है)।  
-- कॉफ़ी को फ्रिज में 2–6 °C पर रखें।  
-- खुली हुई बोतल को 7 दिनों के भीतर खत्म कर लें।  
+4. **Serve**  
+   - Cold brew ko ice ke saath serve karein.  
+   - Aap 1:1 ratio mein milk ya water milakar milder cup bana sakte hain, ya tonic water se sparkling coffee try kar sakte hain.  
+   - Garm karne se bachain; gently warm kar sakte hain lekin boil na karein.
 
-अगर आपको किसी और मदद की ज़रूरत हो, तो बताइए!
+**Tip:** Coffee beans ko airtight container mein store karein aur sunlight se door rakhein; use 4 weeks ke andar consume karein. Cold brew bottles ko 2–6 °C par refrigerate karein aur opened bottles ko 7 din ke andar finish karein.
 
 **optimized:** Cold brew ghar pe banane ke liye aapko yeh steps follow karne honge:
 
 1. **Coffee aur paani ka ratio**: 1 part coarse‑ground coffee ko 8 parts cold water ke saath mix karein.  
-2. **Steeping**: Is mixture ko fridge mein 12–16 ghante ke liye steep (bhigo) rehne dein.  
-3. **Strain**: Steeping ke baad coffee ko strain kar lein (mesh strainer ya cheesecloth se).  
+2. **Steeping**: Is mixture ko fridge mein 12–16 ghante ke liye steep hone dein.  
+3. **Straining**: Steeping ke baad coffee ko strain karein (jaise cheesecloth, fine mesh strainer, ya coffee filter se).  
 
-Is tarah se aap ghar par hi ek smooth aur refreshing cold brew bana sakte hain!
+Yeh simple recipe aapko ek smooth aur refreshing cold brew dega. Agar aapko aur koi sawal ho, toh bataiye!
 
 Route: llm; KB: ['kb-002']
 
@@ -144,11 +147,11 @@ Route: llm; KB: ['kb-005', 'kb-012', 'kb-006']
 
 Expected: WELCOME10: 10% off first order above ₹499; one code per order, not combinable.
 
-**baseline:** Yes! New customers can use the code **WELCOME10** to get 10% off their first order (orders above ₹499). Just enter the code at checkout.
+**baseline:** Yes! New customers can get **10% off** their first order with the code **WELCOME10** on orders above ₹499. Just enter the code at checkout and enjoy the discount.
 
-**optimized:** Yes! New customers can use the code **WELCOME10** to get 10% off their first order when the order total is above ₹499. This is the only discount code available for first orders, and it can’t be combined with any other offer.
+**optimized:** New customers get 10% off their first order with code WELCOME10 on orders above ₹499. Only one offer code can be used per order, and codes cannot be combined.
 
-Route: llm; KB: ['kb-009', 'kb-004', 'kb-014']
+Route: policy; KB: ['kb-009']
 
 ## 12. How long does delivery take to Bangalore?
 
@@ -156,9 +159,9 @@ Expected: Ships in 1–2 business days, delivery 3–7 business days depending o
 
 **baseline:** Delivery to Bangalore typically takes **3–7 business days** after the order ships. If you need a more precise estimate, let me know your exact pin code and I can check the expected delivery window for you.
 
-**optimized:** Delivery to Bangalore typically takes **3–7 business days** depending on the specific pin code. If you need a more precise estimate, let me know your exact pin code and I can check the expected delivery window for you.
+**optimized:** Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code.
 
-Route: llm; KB: ['kb-004', 'kb-014', 'kb-011']
+Route: policy; KB: ['kb-004']
 
 ## 13. Can I cancel my order after it has shipped?
 
@@ -166,17 +169,17 @@ Expected: No; cancellation only before shipping. Contact support with order numb
 
 **baseline:** I’m sorry, but once an order has shipped it can’t be cancelled. If you need help with a returned or damaged item, please let me know your order number and I can connect you to our support team.
 
-**optimized:** No, once an order has shipped it cannot be cancelled. If you need help with a shipped order, you can contact the support team for further assistance.
+**optimized:** Orders can be cancelled before they are shipped by contacting the support team with the order number. Once an order has shipped it cannot be cancelled.
 
-Route: llm; KB: ['kb-010', 'kb-004', 'kb-014']
+Route: policy; KB: ['kb-010']
 
 ## 14. Is the Hazelnut cold brew sugar-free? Does it have nuts?
 
 Expected: No added sugar; natural hazelnut flavour; may contain traces of tree nuts, check label / consult doctor if allergic.
 
-**baseline:** Yes. Hazelnut Cold Brew contains only coffee, water, and natural hazelnut flavour with no added sugar. It may contain traces of tree nuts, so if you have a nut allergy you should check the label and consult your doctor.
+**baseline:** Yes. The Hazelnut Cold Brew contains only coffee, water, and natural hazelnut flavour, with no added sugar. It may contain traces of tree nuts, so if you have a nut allergy, please check the label and consult your doctor.
 
-**optimized:** Yes. Hazelnut Cold Brew contains only coffee, water, and natural hazelnut flavour, with no added sugar. It may contain traces of tree nuts, so if you have a nut allergy, please check the label and consult your doctor.
+**optimized:** Yes. Hazelnut Cold Brew contains only coffee, water, and natural hazelnut flavour, with no added sugar. It may contain traces of tree nuts, so customers with nut allergies should check the label and consult their doctor.
 
 Route: llm; KB: ['kb-013', 'kb-008', 'kb-014']
 

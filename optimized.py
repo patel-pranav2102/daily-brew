@@ -1,19 +1,61 @@
-"""Brew Buddy v2: cheaper, same prompt.
+"""Brew Buddy: grounded policy routes, handoffs, retrieval and bounded answer caching.
 
-Three layers, cheapest first:
-  1. Order-status questions  -> fixed hand-over message, NO LLM call.
-  2. No relevant KB entry    -> fixed "not sure, connecting you to support" message, NO LLM call.
-  3. Everything else         -> LLM, but with only the top-3 BM25 KB entries (+ forced safety entry).
-
-The system prompt is IMPORTED from baseline.py unchanged, so the measured savings come only from
-retrieval + skipping the LLM, not from a sneakier prompt.
+Narrow single-intent policies use the existing KB without a generation step.
+Ambiguous requests use top-three BM25 context and the unchanged baseline prompt.
+Exact repeated LLM questions can reuse a process-local response for five minutes.
 """
 import json, re, time
+from collections import OrderedDict
+import llm
 from baseline import SYSTEM_PROMPT
 from llm import call_llm
-from retrieval import retrieve, MEDICAL
+from retrieval import retrieve, MEDICAL, load_entries
 
 TOP_K = 3
+CACHE_LIMIT = 128
+CACHE_TTL_S = 300
+_CACHE = OrderedDict()
+_POLICIES = {entry["id"]: entry["text"] for entry in load_entries()}
+
+
+def clear_cache():
+    """Start a cold measurement, or discard the short-lived process-local answer cache."""
+    _CACHE.clear()
+
+
+def policy_answer(question):
+    """Use complete KB policy text only for a narrow, single recognized intent.
+
+    No copies of prices, durations or refund conditions live in these rules.
+    Ambiguous requests and multiple intents remain the model's job.
+    """
+    q = question.lower()
+    matches = []
+    if MEDICAL.search(q):
+        matches.append("kb-003")
+    if re.search(r"\bcancel\w*\b", q) and re.search(r"\b(can|possible|policy|after|before|could|allow)\b", q):
+        matches.append("kb-010")
+    if re.search(r"\b(delivery|shipping|ship|dispatch)\b", q) and re.search(r"how long|\b(time|timeline|days|take|when)\b", q):
+        matches.append("kb-004")
+    if re.search(r"leak|damag|broken", q) and re.search(r"refund|money back|report|arriv|received|bottle", q):
+        matches.append("kb-011")
+    if re.search(r"discount|coupon|promo|\boffer|\bcode", q) and re.search(r"first|new customer", q):
+        matches.append("kb-009")
+    extra_topic = re.search(r"caffeine|sugar|\bnuts?\b|allerg|brewing|recipe|grind|storage|shelf|organic|certif|decaf|how (do|can) i (make|brew)", q)
+    if (len(matches) != 1 or extra_topic or q.count("?") > 1 or ORDER_STATUS.search(q)
+            or ("kb-010" in matches and re.search(r"refund|money back", q))):
+        return None
+    entry_id = matches[0]
+    text = _POLICIES[entry_id]
+    # The supplied safety entry is an instruction; render it as a customer reply.
+    if entry_id == "kb-003":
+        text = "Daily Brew products are food, not medicine. Please consult your doctor about pregnancy, heart conditions or medication. I can't give medical advice."
+    elif entry_id == "kb-011":
+        text = APOLOGY + text + " Please contact the support team with these details for review."
+    elif entry_id == "kb-004":
+        # Keep factual dispatch/transit sentences, not the internal handoff instruction.
+        text = text.split(" For order status,", 1)[0]
+    return text, [entry_id]
 
 ORDER_STATUS = re.compile(
     r"where('?s| is) (my|the) (order|parcel|package)|order status|track(ing)?\b.*(order|parcel|package)|"
@@ -39,14 +81,33 @@ def _result(q, text, tin, tout, start, route, ids):
 def answer(question):
     start = time.perf_counter()
     prefix = APOLOGY if ANGRY.search(question) else ""
-    if ORDER_STATUS.search(question) and not MEDICAL.search(question):
+    policy = policy_answer(question)
+    if policy:
+        text, ids = policy
+        return _result(question, text, 0, 0, start, "policy", ids)
+    other_intent = re.search(r"cancel|refund|discount|coupon|caffeine|pregnan|medic|heart|how (do|can) i|how long", question, re.I)
+    if ORDER_STATUS.search(question) and not MEDICAL.search(question) and not other_intent:
         return _result(question, prefix + HANDOFF, 0, 0, start, "order_handoff", [])
     hits = retrieve(question, k=TOP_K)
     if not hits:
         return _result(question, prefix + NO_KB, 0, 0, start, "no_kb_fallback", [])
     kb = "\n".join(f"id: {e['id']}\ntopic: {e['topic']}\ntext: {e['text']}\n" for e, _ in hits)
-    text, tin, tout = call_llm(SYSTEM_PROMPT.format(kb=kb), question)
-    return _result(question, text, tin, tout, start, "llm", [e["id"] for e, _ in hits])
+    system = SYSTEM_PROMPT.format(kb=kb)
+    ids = [e["id"] for e, _ in hits]
+    # Exact question match avoids collapsing distinct order IDs, negations or languages.
+    key = (llm.PROVIDER, llm.MODEL, llm.MAX_OUTPUT_TOKENS, llm.TEMPERATURE, system, question)
+    cached = _CACHE.get(key)
+    if cached and time.monotonic() - cached[0] < CACHE_TTL_S:
+        _CACHE.move_to_end(key)
+        return _result(question, cached[1], 0, 0, start, "cache", ids)
+    if cached:
+        del _CACHE[key]
+    text, tin, tout = call_llm(system, question)
+    if text and text.strip():
+        _CACHE[key] = (time.monotonic(), text)
+        while len(_CACHE) > CACHE_LIMIT:
+            _CACHE.popitem(last=False)
+    return _result(question, text, tin, tout, start, "llm", ids)
 
 
 if __name__ == "__main__":

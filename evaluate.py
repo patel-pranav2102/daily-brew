@@ -7,6 +7,8 @@ import math
 import os
 from pathlib import Path
 import sys
+import time
+import statistics
 import baseline
 import optimized
 import llm
@@ -25,7 +27,7 @@ def digest(value):
 
 def inputs_hash():
     files = [*sorted((ROOT / "kb").glob("*.md")), ROOT / "eval/questions.txt", ROOT / "eval/expected.md"]
-    files += [ROOT / n for n in ("baseline.py", "optimized.py", "retrieval.py", "llm.py")]
+    files += [ROOT / n for n in ("baseline.py", "optimized.py", "retrieval.py", "llm.py", "evaluate.py", "pricing.py")]
     return digest({str(p.relative_to(ROOT)): p.read_text(encoding="utf-8") for p in files})
 
 def load_inputs():
@@ -68,14 +70,23 @@ def summarize(rows, grades, prices, rate):
             "cost": (tin * prices[0] + tout * prices[1]) / 1_000_000 * 1000 * rate,
             "latency": sum(r["latency_s"] for r in rows) / n,
             "good": sum(v is True for v in grades), "pending": sum(v is None for v in grades),
-            "calls": sum(r.get("llm_called", True) for r in rows)}
+            "calls": sum(r.get("llm_called", True) for r in rows),
+            "median_latency": statistics.median(r["latency_s"] for r in rows),
+            "retry_wait": sum(r.get("retry_wait_s", 0) for r in rows),
+            "http_attempts": sum(r.get("http_attempts", 0) for r in rows)}
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--reuse", action="store_true")
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--write-readme", action="store_true")
+    ap.add_argument("--interval", type=float, default=0, help="Benchmark spacing in seconds, outside answer latency")
+    ap.add_argument("--resume", action="store_true", help="Continue a matching interrupted run from its checkpoint")
     args = ap.parse_args()
+    if not math.isfinite(args.interval) or args.interval < 0 or args.interval > 60:
+        raise ValueError("--interval must be between 0 and 60 seconds.")
+    if args.resume and args.reuse:
+        raise ValueError("Use --resume for an unfinished run or --reuse for a completed run.")
     os.chdir(ROOT)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -107,26 +118,55 @@ def main():
             prices, rate = get_prices(), usd_inr()
             if not os.getenv("PRICE_SOURCE") or not os.getenv("PRICE_CHECKED_ON"):
                 raise ValueError("Set PRICE_SOURCE and PRICE_CHECKED_ON in .env.")
-        results = {}
-        for name, module in (("baseline", baseline), ("optimized", optimized)):
-            rows = []
-            for i, q in enumerate(qs, 1):
-                print(f"[{name}] {i}/{len(qs)}", flush=True)
-                rows.append(module.answer(q))
-            validate_results(rows, qs)
-            results[name] = rows
+        folder.mkdir(parents=True, exist_ok=True)
+        checkpoint = folder / "results_checkpoint.json"
+        config = {"inputs_hash": inputs_hash(), "provider": llm.PROVIDER, "model": llm.MODEL,
+                  "prices": list(prices), "usd_inr": rate, "interval_s": args.interval, "mock": args.mock}
+        if args.resume:
+            state = read_json(checkpoint)
+            if state["config"] != config:
+                raise ValueError("Checkpoint configuration differs; restore the original configuration or archive it.")
+            results = state["results"]
+            if digest(results) != state["results_hash"]:
+                raise ValueError("Checkpoint answers changed since recording.")
+            for rows in results.values():
+                validate_results(rows, qs[:len(rows)])
+        else:
+            if checkpoint.exists() and not args.mock:
+                raise ValueError("Unfinished run exists. Use --resume with the same --interval.")
+            results = {"baseline": [], "optimized": []}
+        optimized.clear_cache()  # Unique-question comparison must never use a prewarmed cache.
+        answered = 0
+        # Alternate versions so network/load drift is not confined to one entire block.
+        for i, q in enumerate(qs):
+            for name, module in (("baseline", baseline), ("optimized", optimized)):
+                if i < len(results[name]):
+                    continue
+                if answered and args.interval and not args.mock:
+                    time.sleep(args.interval)
+                print(f"[{name}] {i+1}/{len(qs)}", flush=True)
+                llm.reset_metrics()
+                row = module.answer(q)
+                row.update(llm.request_metrics())
+                validate_results([row], [q])
+                results[name].append(row)
+                write_json(checkpoint, {"config": config, "results": results, "results_hash": digest(results)})
+                answered += 1
         run_id = digest(results)
         meta = {"run_id": run_id, "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
                 "provider": llm.PROVIDER, "model": llm.MODEL, "mock": args.mock,
                 "prices_usd_per_m": prices, "usd_inr": rate,
                 "price_source": os.getenv("PRICE_SOURCE", ""), "price_checked_on": os.getenv("PRICE_CHECKED_ON", ""),
-                "inputs_hash": inputs_hash(), "results_hash": run_id}
+                "inputs_hash": inputs_hash(), "results_hash": run_id,
+                "benchmark_interval_s": args.interval, "execution_order": "question-major, baseline then optimized",
+                "cache_state": "cold at run start; unique questions", "resumed": args.resume}
         grades = {"run_id": run_id, "baseline": [None] * len(qs), "optimized": [None] * len(qs)}
         folder.mkdir(parents=True, exist_ok=True)
         for name, path in paths.items():
             write_json(path, results[name])
         write_json(meta_path, meta)
         write_json(grade_path, grades)
+        checkpoint.unlink()
     for rows in results.values():
         validate_results(rows, qs)
     validate_grades(grades, len(qs), meta["run_id"])
@@ -155,6 +195,11 @@ def main():
         quality = f"{s['good']}/15" if not s["pending"] else f"Pending ({s['pending']} ungraded)"
         lines += [f"| {label} | {s['avg_in']:.2f} | {s['avg_out']:.2f} | {s['cost']:.4f} | {s['latency']:.4f} | {quality} |"]
     lines += ["", f"Optimized LLM calls: {summaries['optimized']['calls']}/15."]
+    lines += [f"Benchmark spacing: {meta.get('benchmark_interval_s', 0)}s outside each answer timer. "
+              "Answer latency includes any HTTP retries and their waits."]
+    for name, s in summaries.items():
+        lines += [f"{name}: median latency {s['median_latency']:.4f}s; total retry wait {s['retry_wait']:.3f}s; "
+                  f"HTTP attempts {s['http_attempts']}."]
     if not any(s["pending"] for s in summaries.values()):
         worse = [str(i+1) for i, (b, o) in enumerate(zip(grades["baseline"], grades["optimized"])) if b and not o]
         lines += ["Questions worse than baseline: " + (", ".join(worse) if worse else "none in this test set") + "."]

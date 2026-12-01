@@ -1,6 +1,6 @@
 {
-  "run_id": "9fb2eb8f32f3f8f1a130bec6a0c8d7f380c5a54a7aa630d454f3a8d1a5dc398a",
-  "recorded_at_utc": "2026-12-01T14:26:29.192646+00:00",
+  "run_id": "58c0014337a83449a4fc211e56a45c1878f5c5b2b90caec521ae6a6a38f7ebd6",
+  "recorded_at_utc": "2026-12-01T16:38:16.720605+00:00",
   "provider": "groq",
   "model": "openai/gpt-oss-20b",
   "mock": false,
@@ -11,6 +11,10 @@
   "usd_inr": 88.0,
   "price_source": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
   "price_checked_on": "2026-12-01",
-  "inputs_hash": "20543d9d77a1c505f8bd528ab3342d504f8ce16184f5ee6b4ad3da4202b02bf0",
-  "results_hash": "9fb2eb8f32f3f8f1a130bec6a0c8d7f380c5a54a7aa630d454f3a8d1a5dc398a"
+  "inputs_hash": "0ef051919483319a4193c6040cf91fa3899a9c7752addace3a2b564bb98a2a40",
+  "results_hash": "58c0014337a83449a4fc211e56a45c1878f5c5b2b90caec521ae6a6a38f7ebd6",
+  "benchmark_interval_s": 6.0,
+  "execution_order": "question-major, baseline then optimized",
+  "cache_state": "cold at run start; unique questions",
+  "resumed": false
 }

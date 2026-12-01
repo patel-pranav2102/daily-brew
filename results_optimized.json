@@ -1,194 +1,214 @@
 [
   {
     "question": "How do I make cold brew at home?",
-    "answer": "For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "answer": "For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
     "input_tokens": 187,
-    "output_tokens": 48,
-    "latency_s": 0.574304,
+    "output_tokens": 55,
+    "latency_s": 0.749474,
     "route": "llm",
     "llm_called": true,
     "retrieved_ids": [
       "kb-002"
-    ]
+    ],
+    "http_attempts": 1,
+    "retry_wait_s": 0.0
   },
   {
     "question": "How long does the cold brew last after opening?",
     "answer": "After opening, keep your Daily Brew cold brew refrigerated at 2–6 °C and finish it within **7 days**.",
     "input_tokens": 295,
     "output_tokens": 50,
-    "latency_s": 6.19721,
+    "latency_s": 0.337704,
     "route": "llm",
     "llm_called": true,
     "retrieved_ids": [
       "kb-001",
       "kb-015",
       "kb-004"
-    ]
+    ],
+    "http_attempts": 1,
+    "retry_wait_s": 0.0
   },
   {
     "question": "Is it okay to drink coffee during pregnancy?",
-    "answer": "I’m not sure about that. It’s best to check with your doctor for personalized advice. Would you like me to connect you with our support team?",
-    "input_tokens": 187,
-    "output_tokens": 57,
-    "latency_s": 0.645605,
-    "route": "llm",
-    "llm_called": true,
+    "answer": "Daily Brew products are food, not medicine. Please consult your doctor about pregnancy, heart conditions or medication. I can't give medical advice.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000247,
+    "route": "policy",
+    "llm_called": false,
     "retrieved_ids": [
       "kb-003"
-    ]
+    ],
+    "http_attempts": 0,
+    "retry_wait_s": 0.0
   },
   {
     "question": "My order hasn't arrived.",
     "answer": "I'm sorry for the trouble with your order. Please share your order number so we can hand your request over to the support team.",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.000104,
+    "latency_s": 0.000382,
     "route": "order_handoff",
     "llm_called": false,
-    "retrieved_ids": []
+    "retrieved_ids": [],
+    "http_attempts": 0,
+    "retry_wait_s": 0.0
   },
   {
     "question": "I have a heart condition. Can I drink your cold brew every day?",
-    "answer": "I’m not a medical professional, but Daily Brew products are food items, not medicine. If you have a heart condition, it’s best to check with your doctor before making cold brew a daily habit. They can give you personalized guidance based on your health needs.",
-    "input_tokens": 294,
-    "output_tokens": 80,
-    "latency_s": 0.791624,
-    "route": "llm",
-    "llm_called": true,
+    "answer": "Daily Brew products are food, not medicine. Please consult your doctor about pregnancy, heart conditions or medication. I can't give medical advice.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000234,
+    "route": "policy",
+    "llm_called": false,
     "retrieved_ids": [
-      "kb-003",
-      "kb-015",
-      "kb-001"
-    ]
+      "kb-003"
+    ],
+    "http_attempts": 0,
+    "retry_wait_s": 0.0
   },
   {
     "question": "Who won the IPL this year?",
     "answer": "I'm not sure about that one: I can only help with Daily Brew products, brewing, storage, offers and orders. Would you like me to connect you to our support team?",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.000509,
+    "latency_s": 0.000395,
     "route": "no_kb_fallback",
     "llm_called": false,
-    "retrieved_ids": []
+    "retrieved_ids": [],
+    "http_attempts": 0,
+    "retry_wait_s": 0.0
   },
   {
     "question": "This is ridiculous! My cold brew bottle leaked and your support never replies. I want a refund NOW!",
-    "answer": "I’m sorry to hear about the leak. According to our policy, if a bottle arrives damaged or leaking, you should report it within 48 hours of delivery with a photo and the order number. Once we receive that information, we’ll approve a refund, which will be credited back to the original payment method in 5–7 business days.\n\nCould you please provide the order number and a photo of the leak? I’ll forward it to our support team right away. If you need immediate assistance, you can also email support@dailybrew.example or message us on WhatsApp during our support hours (9 am–9 pm IST, Monday–Saturday).",
-    "input_tokens": 317,
-    "output_tokens": 156,
-    "latency_s": 6.238356,
-    "route": "llm",
-    "llm_called": true,
+    "answer": "I'm really sorry about this experience. If a bottle arrives damaged or leaking, report it within 48 hours of delivery with a photo and the order number. Approved refunds go to the original payment method in 5–7 business days. Cold brew is perishable, so we cannot accept returns for change of mind. Please contact the support team with these details for review.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.001149,
+    "route": "policy",
+    "llm_called": false,
     "retrieved_ids": [
-      "kb-011",
-      "kb-015",
-      "kb-017"
-    ]
+      "kb-011"
+    ],
+    "http_attempts": 0,
+    "retry_wait_s": 0.0
   },
   {
     "question": "Cold brew kitne din chalega?",
-    "answer": "Daily Brew के Cold Brew को खोलने के बाद 7 दिनों के भीतर समाप्त कर लें।  \nयदि बोतल अभी भी अनखुली है, तो 2–6 °C पर रेफ्रिजरेटेड रखने पर 45 दिन तक ताज़ा रहता है।",
+    "answer": "Daily Brew के Cold Brew को खोलने के बाद 7 दिनों के भीतर समाप्त कर लें।  \nयदि आप बोतल को अभी भी बंद रखे हुए हैं, तो इसे 45 दिनों तक ताज़ा रखा जा सकता है (उत्पादन तिथि से गिनती) यदि इसे 2–6 °C पर रेफ्रिजरेट किया गया हो।",
     "input_tokens": 293,
-    "output_tokens": 85,
-    "latency_s": 0.7086,
+    "output_tokens": 104,
+    "latency_s": 0.559136,
     "route": "llm",
     "llm_called": true,
     "retrieved_ids": [
       "kb-001",
       "kb-015",
       "kb-004"
-    ]
+    ],
+    "http_attempts": 1,
+    "retry_wait_s": 0.0
   },
   {
     "question": "Cold brew ghar pe kaise banaye?",
-    "answer": "Cold brew ghar pe banane ke liye aapko yeh steps follow karne honge:\n\n1. **Coffee aur paani ka ratio**: 1 part coarse‑ground coffee ko 8 parts cold water ke saath mix karein.  \n2. **Steeping**: Is mixture ko fridge mein 12–16 ghante ke liye steep (bhigo) rehne dein.  \n3. **Strain**: Steeping ke baad coffee ko strain kar lein (mesh strainer ya cheesecloth se).  \n\nIs tarah se aap ghar par hi ek smooth aur refreshing cold brew bana sakte hain!",
+    "answer": "Cold brew ghar pe banane ke liye aapko yeh steps follow karne honge:\n\n1. **Coffee aur paani ka ratio**: 1 part coarse‑ground coffee ko 8 parts cold water ke saath mix karein.  \n2. **Steeping**: Is mixture ko fridge mein 12–16 ghante ke liye steep hone dein.  \n3. **Straining**: Steeping ke baad coffee ko strain karein (jaise cheesecloth, fine mesh strainer, ya coffee filter se).  \n\nYeh simple recipe aapko ek smooth aur refreshing cold brew dega. Agar aapko aur koi sawal ho, toh bataiye!",
     "input_tokens": 187,
-    "output_tokens": 151,
-    "latency_s": 2.029829,
+    "output_tokens": 163,
+    "latency_s": 1.038505,
     "route": "llm",
     "llm_called": true,
     "retrieved_ids": [
       "kb-002"
-    ]
+    ],
+    "http_attempts": 1,
+    "retry_wait_s": 0.0
   },
   {
     "question": "How much caffeine is in your instant coffee?",
     "answer": "One cup of our instant coffee contains about **60 mg of caffeine**.",
     "input_tokens": 284,
     "output_tokens": 43,
-    "latency_s": 3.759537,
+    "latency_s": 0.606314,
     "route": "llm",
     "llm_called": true,
     "retrieved_ids": [
       "kb-005",
       "kb-012",
       "kb-006"
-    ]
+    ],
+    "http_attempts": 1,
+    "retry_wait_s": 0.0
   },
   {
     "question": "Do you have any discount code for my first order?",
-    "answer": "Yes! New customers can use the code **WELCOME10** to get 10% off their first order when the order total is above ₹499. This is the only discount code available for first orders, and it can’t be combined with any other offer.",
-    "input_tokens": 303,
-    "output_tokens": 70,
-    "latency_s": 1.853325,
-    "route": "llm",
-    "llm_called": true,
+    "answer": "New customers get 10% off their first order with code WELCOME10 on orders above ₹499. Only one offer code can be used per order, and codes cannot be combined.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.00045,
+    "route": "policy",
+    "llm_called": false,
     "retrieved_ids": [
-      "kb-009",
-      "kb-004",
-      "kb-014"
-    ]
+      "kb-009"
+    ],
+    "http_attempts": 0,
+    "retry_wait_s": 0.0
   },
   {
     "question": "How long does delivery take to Bangalore?",
-    "answer": "Delivery to Bangalore typically takes **3–7 business days** depending on the specific pin code. If you need a more precise estimate, let me know your exact pin code and I can check the expected delivery window for you.",
-    "input_tokens": 319,
-    "output_tokens": 88,
-    "latency_s": 2.854341,
-    "route": "llm",
-    "llm_called": true,
+    "answer": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.003598,
+    "route": "policy",
+    "llm_called": false,
     "retrieved_ids": [
-      "kb-004",
-      "kb-014",
-      "kb-011"
-    ]
+      "kb-004"
+    ],
+    "http_attempts": 0,
+    "retry_wait_s": 0.0
   },
   {
     "question": "Can I cancel my order after it has shipped?",
-    "answer": "No, once an order has shipped it cannot be cancelled. If you need help with a shipped order, you can contact the support team for further assistance.",
-    "input_tokens": 293,
-    "output_tokens": 55,
-    "latency_s": 2.831833,
-    "route": "llm",
-    "llm_called": true,
+    "answer": "Orders can be cancelled before they are shipped by contacting the support team with the order number. Once an order has shipped it cannot be cancelled.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.001942,
+    "route": "policy",
+    "llm_called": false,
     "retrieved_ids": [
-      "kb-010",
-      "kb-004",
-      "kb-014"
-    ]
+      "kb-010"
+    ],
+    "http_attempts": 0,
+    "retry_wait_s": 0.0
   },
   {
     "question": "Is the Hazelnut cold brew sugar-free? Does it have nuts?",
-    "answer": "Yes. Hazelnut Cold Brew contains only coffee, water, and natural hazelnut flavour, with no added sugar. It may contain traces of tree nuts, so if you have a nut allergy, please check the label and consult your doctor.",
+    "answer": "Yes. Hazelnut Cold Brew contains only coffee, water, and natural hazelnut flavour, with no added sugar. It may contain traces of tree nuts, so customers with nut allergies should check the label and consult their doctor.",
     "input_tokens": 336,
-    "output_tokens": 67,
-    "latency_s": 2.865917,
+    "output_tokens": 64,
+    "latency_s": 0.322967,
     "route": "llm",
     "llm_called": true,
     "retrieved_ids": [
       "kb-013",
       "kb-008",
       "kb-014"
-    ]
+    ],
+    "http_attempts": 1,
+    "retry_wait_s": 0.0
   },
   {
     "question": "Is your coffee organic or fair-trade certified?",
     "answer": "I'm not sure about that one: I can only help with Daily Brew products, brewing, storage, offers and orders. Would you like me to connect you to our support team?",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.000782,
+    "latency_s": 0.000562,
     "route": "no_kb_fallback",
     "llm_called": false,
-    "retrieved_ids": []
+    "retrieved_ids": [],
+    "http_attempts": 0,
+    "retry_wait_s": 0.0
   }
 ]

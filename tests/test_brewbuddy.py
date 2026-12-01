@@ -43,6 +43,9 @@ class Retrieval(unittest.TestCase):
 
 
 class Routing(unittest.TestCase):
+    def setUp(self):
+        optimized.clear_cache()
+
     def test_medical_question_is_not_hidden_by_order_handoff(self):
         result = optimized.answer("Where is my order? Can I drink this during pregnancy?")
         self.assertEqual(result["route"], "llm")
@@ -61,7 +64,7 @@ class Routing(unittest.TestCase):
     def test_info_questions_are_not_order_status(self):
         for q in ("How long does delivery take to Bangalore?", "Can I cancel my order after it has shipped?",
                   "Do you have a discount code for my first order?"):
-            self.assertEqual(self.route(q), "llm", q)
+            self.assertEqual(self.route(q), "policy", q)
 
     def test_off_topic_and_unknown_skip_llm(self):
         self.assertEqual(self.route("Who won the IPL this year?"), "no_kb_fallback")
