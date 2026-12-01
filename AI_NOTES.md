@@ -8,7 +8,7 @@ These observations were identified by the assistant while reviewing the earlier 
 
 **How it was caught:** source review compared the example with the split-on-equals loader.
 
-**Fix:** the loader now handles comments and quoted values, preserves existing environment overrides, and accepts a UTF-8 BOM. A regression test checks all these cases. The example selects OpenAI as requested.
+**Fix:** the loader now handles comments and quoted values, preserves existing environment overrides, and accepts a UTF-8 BOM. A regression test checks all these cases. The current example selects Groq, as requested by the candidate after the provider switches.
 
 ## 2. Order routing bypassed medical context
 
@@ -28,7 +28,11 @@ These observations were identified by the assistant while reviewing the earlier 
 
 ## One decision made by the candidate against an AI suggestion
 
-**Pending candidate input.** Describe an actual suggestion you rejected, what you chose, and why. Selecting OpenAI after being offered provider choices is not by itself a disagreement with an AI recommendation. Do not invent a personal decision.
+**Documented choice:** After the OpenAI API returned no credits remaining, the assistant suggested adding credits or using an OpenAI project with available credits. The candidate chose to switch providers, first requesting Gemini and then Groq. The final implementation uses Groq.
+
+**Evidence:** the actual conversation contains the assistant's billing suggestion followed by the candidate's provider-switch instructions.
+
+**Why:** pending the candidate's own explanation. The conversation establishes the choice but does not establish the candidate's personal motivation; do not invent it.
 
 ## Supporting evidence
 
@@ -38,4 +42,10 @@ See tests/test_evaluation.py, tests/test_brewbuddy.py and the message export in 
 
 The first version of the new policy router incorrectly treated "Can I cancel and get a refund?" as cancellation-only. A regression test failed. The fix sends that mixed intent to the LLM instead of dropping the refund request. Additional tests verify cache expiry, model/context invalidation, bounded eviction and failed-call handling.
 
-The original Groq source and evidence were archived before the follow-up. The fresh paired run alternates versions and records retry waits separately. Measured cost and latency improved; eval/review_notes.md preserves remaining answer ambiguities rather than claiming perfect quality. These are assistant observations, not a substitute for the candidate's personal decision above.
+The original Groq source and evidence were archived before the follow-up. The fresh paired run alternates versions and records retry waits separately. Measured cost and latency improved. A later correction explicitly preserved opened-bottle refrigeration and distinguished no added sugar from sugar-free. Fresh results and AI-assisted grading are documented separately; they are not independent human grades. These are assistant observations, not a substitute for the candidate's personal decision above.
+
+## Grading and log provenance
+
+The candidate asked the assistant to complete grading. The fresh answers are reviewed against the unchanged expected.md; each verdict is explained in eval/grading_rationale.md and labeled AI-assisted in grades.json and the README. The candidate should review these judgments before submission.
+
+The available raw message export and explicitly labeled follow-up excerpts are in ai-logs/. A filename search of the Downloads folder found no separate earlier project-generation conversation export. That missing history has not been reconstructed or invented.

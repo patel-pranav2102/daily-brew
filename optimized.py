@@ -41,8 +41,18 @@ def policy_answer(question):
         matches.append("kb-011")
     if re.search(r"discount|coupon|promo|\boffer|\bcode", q) and re.search(r"first|new customer", q):
         matches.append("kb-009")
-    extra_topic = re.search(r"caffeine|sugar|\bnuts?\b|allerg|brewing|recipe|grind|storage|shelf|organic|certif|decaf|how (do|can) i (make|brew)", q)
-    if (len(matches) != 1 or extra_topic or q.count("?") > 1 or ORDER_STATUS.search(q)
+    if "cold brew" in q and re.search(r"\blast\b|shelf|stor|refriger|expir|kitne din|kholne|khulne", q):
+        matches.append("kb-001")
+    if "hazelnut" in q and re.search(r"sugar|\bnuts?\b|allerg|ingredient|milk|contain", q):
+        matches.append("kb-013")
+    extra_topic = re.search(r"caffeine|brewing|recipe|grind|organic|certif|decaf|how (do|can) i (make|brew)", q)
+    if "kb-001" not in matches and re.search(r"storage|shelf", q):
+        extra_topic = True
+    if "kb-013" not in matches and re.search(r"sugar|\bnuts?\b|allerg", q):
+        extra_topic = True
+    # Sugar and nuts can be two questions about the same complete ingredient entry.
+    multiple_questions = q.count("?") > 1 and matches != ["kb-013"]
+    if (len(matches) != 1 or extra_topic or multiple_questions or ORDER_STATUS.search(q)
             or ("kb-010" in matches and re.search(r"refund|money back", q))):
         return None
     entry_id = matches[0]
@@ -55,6 +65,12 @@ def policy_answer(question):
     elif entry_id == "kb-004":
         # Keep factual dispatch/transit sentences, not the internal handoff instruction.
         text = text.split(" For order status,", 1)[0]
+    elif entry_id == "kb-001":
+        # Keep both refrigeration and opened lifetime together; add unopened conditions.
+        text = text.split(" Store coffee beans", 1)[0] + " " + _POLICIES["kb-015"]
+        return text, ["kb-001", "kb-015"]
+    elif entry_id == "kb-013" and "sugar" in q:
+        text = "The KB says no added sugar; it does not establish that the product is sugar-free. " + text
     return text, [entry_id]
 
 ORDER_STATUS = re.compile(

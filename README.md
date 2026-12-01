@@ -2,7 +2,7 @@
 
 Daily Brew is the fictional coffee brand in the assignment. This project builds on the supplied full-knowledge-base baseline and compares it with grounded policy replies, BM25 retrieval, fixed handoffs and an exact-question cache.
 
-**Status:** the further optimization and a fresh real Groq benchmark are complete. Manual answer grades, the candidate's independent decision, and earlier AI transcript export are still required before submission. Mock output is not evidence of answer quality or actual cost savings.
+**Status:** the further optimization and a fresh real Groq benchmark are complete. The fresh run is graded and published using AI-assisted rubric review. Candidate review and the reason for the candidate's documented provider decision remain pending. Earlier project-generation logs were not found locally; available genuine logs are included. Mock output is not evidence of answer quality or actual cost savings.
 
 ## Run in under five minutes
 
@@ -18,18 +18,18 @@ python evaluate.py --interval 6
 
 Copy the example only when you do not already have a configured .env. For bash, use `cp .env.example .env`.
 
-The user selected Groq. Create a key in [Groq Console](https://console.groq.com/keys) and set GROQ_API_KEY locally. The selected model, openai/gpt-oss-20b, is hosted by Groq and does not need an OpenAI key. It replaces the retired llama-3.1-8b-instant model. [Groq model pricing](https://console.groq.com/docs/model/openai/gpt-oss-20b), checked December 1, 2026, lists $0.17/M input and $0.36/M output tokens. Cost estimates use these paid rates even if eligible free-plan requests incur no actual charge. Quotas and access depend on your Groq account. The real Groq evaluation completed on December 1, 2026; manual quality grading remains pending.
+The user selected Groq. Create a key in [Groq Console](https://console.groq.com/keys) and set GROQ_API_KEY locally. The selected model, openai/gpt-oss-20b, is hosted by Groq and does not need an OpenAI key. It replaces the retired llama-3.1-8b-instant model. [Groq model pricing](https://console.groq.com/docs/model/openai/gpt-oss-20b), checked December 1, 2026, lists $0.17/M input and $0.36/M output tokens. Cost estimates use these paid rates even if eligible free-plan requests incur no actual charge. Quotas and access depend on your Groq account. The real Groq evaluation completed on December 1, 2026; quality grades are assistant-assigned and still need candidate review.
 
 The baseline and optimized version use the same model, system prompt, temperature (0.2), and completion limit (1,024 tokens including reasoning for Groq GPT-OSS, with low reasoning effort and reasoning text excluded from the returned answer; other adapters retain 400 tokens). A cheap model is allowed by the assignment; the comparison isolates retrieval and skipped calls, not a model-size change. API usage fields supply the real token counts.
 
 After the real run:
 
-1. Read all 30 answers in `eval/grading_sheet.md` against the fixed rubric in `eval/expected.md`.
-2. Replace each null in `eval/grades.json` with true or false. Keep its run_id unchanged.
+1. Review all 30 answers in `eval/grading_sheet.md` against the fixed rubric in `eval/expected.md` and the assistant decisions in `eval/grading_rationale.md`.
+2. The current `eval/grades.json` is already filled with assistant-assigned true/false values. Review and correct these judgments if needed; keep its run_id unchanged and retain honest grading provenance. A new run starts with null grades.
 3. Run `python evaluate.py --reuse --write-readme` to update the table below without API calls.
 4. Review any worse answers and explain them; do not change the rubric after seeing results.
 
-A real run saves `results_baseline.json`, `results_optimized.json`, and `results_metadata.json`. Include these evidence files in the submission. The metadata records the model, timestamp, price assumptions and hashes tying results to code/KB/questions. Existing real results are protected: archive them and their grades before deliberately starting a new run. The previous Groq version, source and results are preserved under eval/history/groq-v1-20261201/. A failed API run is not a complete measurement: completed answers are checkpointed. Resume with python evaluate.py --resume --interval 6 using the original settings; completed answers will not be billed again.
+A real run saves `results_baseline.json`, `results_optimized.json`, and `results_metadata.json`. Include these evidence files in the submission. The metadata records the model, timestamp, price assumptions and hashes tying results to code/KB/questions. Existing real results are protected: archive them and their grades before deliberately starting a new run. Previous versions, source and results are preserved under eval/history/groq-v1-20261201/ and eval/history/groq-v2-20261201/. A failed API run is not a complete measurement: completed answers are checkpointed. Resume with python evaluate.py --resume --interval 6 using the original settings; completed answers will not be billed again.
 
 `--reuse` never calls an API and uses the original recorded prices. It rejects missing or modified evidence and mismatched grades. `--resume` continues a matching checkpoint; it rejects changed code or model/price settings. `--mock` writes only to `eval/mock/`, never publishes README numbers, and needs no key.
 
@@ -47,7 +47,7 @@ A real run saves `results_baseline.json`, `results_optimized.json`, and `results
 
 ## What changed and why
 
-Clear, single-intent questions about shipping times, cancellation, damaged-bottle refunds and first-order offers use complete policy text from the KB without an LLM call. The health route renders kb-003 as a customer-facing doctor-referral message, with no medical advice. These routes address observed omissions and avoid invented refund approvals or delivery lookups. Fixed order handoffs ask for an order number. No route actually submits tickets or looks up orders.
+Clear, single-intent questions about shipping times, cancellation, damaged-bottle refunds and first-order offers, cold-brew storage and Hazelnut ingredients use complete policy text from the KB without an LLM call. The health route renders kb-003 as a customer-facing doctor-referral message, with no medical advice. These routes address observed omissions and avoid invented refund approvals or delivery lookups. Fixed order handoffs ask for an order number. No route actually submits tickets or looks up orders.
 
 Ambiguous or mixed-intent requests continue to Groq with up to three BM25 entries and the unchanged baseline system prompt. Medical questions that reach the LLM still force kb-003 into context. There are no embedding API calls. The five supplied KB entries and the original 15-question rubric remain unchanged.
 
@@ -57,26 +57,29 @@ The Groq adapter retains low reasoning effort and excludes reasoning text from c
 
 ## Offline verification
 
-On December 1, 2026, all 36 unit/regression tests passed without the original file-handle warnings. Both the offline evaluation and saved-result reuse smoke tests passed. The publication test uses synthetic responses in a temporary directory; its values are not real evaluation results. No API spending occurred during these checks.
+On December 1, 2026, all 39 unit/regression tests passed without the original file-handle warnings. Both the offline evaluation and saved-result reuse smoke tests passed. The publication test uses synthetic responses in a temporary directory; its values are not real evaluation results. No API spending occurred during these checks.
 
 ## Results
 
-In the fresh paired run, estimated cost fell about 85.9% and mean answer latency about 68.9% versus the baseline. The optimized version used 6 API calls out of 15 questions; both versions recorded zero retry waits. Compared with the archived optimized version, estimated cost fell from INR 5.2926 to INR 2.5894 per 1,000 questions (about 51.1% lower). Old latency included rate-limit waits and is not used for a direct speed claim.
+In the latest paired run, estimated cost fell 93.8% and mean answer latency fell 82.5% versus the baseline. The optimized version used 3 API calls out of 15 questions; both versions recorded zero retry waits. Scores are 8/15 baseline and 15/15 optimized under the disclosed AI-assisted review. These 15 questions were also used during development, so the scores are not independent generalization evidence. Historical unpaced latency is not used for a direct speed claim.
 
 <!-- RESULTS:START -->
-Model: groq/openai/gpt-oss-20b; run: 2026-12-01T16:38:16.720605+00:00.
-Prices: (0.17, 0.36) USD/M input/output; USD_INR=88.0 (conversion assumption).
+Model: groq/openai/gpt-oss-20b; run: 2026-12-01T17:11:02.226323+00:00.
+Prices: [0.17, 0.36] USD/M input/output; USD_INR=88.0 (conversion assumption).
 Pricing source: https://console.groq.com/docs/model/openai/gpt-oss-20b (checked 2026-12-01).
 
 | Version | Avg input tokens | Avg output tokens | Est. cost / 1,000 Qs (INR) | Avg latency (s) | Good answers (of 15) |
 |---|---|---|---|---|---|
-| Baseline | 1039.40 | 88.40 | 18.3499 | 0.7776 | Pending (15 ungraded) |
-| Mine | 105.47 | 31.93 | 2.5894 | 0.2415 | Pending (15 ungraded) |
+| Baseline | 1039.40 | 73.67 | 17.8832 | 0.6867 | 8/15 |
+| Mine | 43.87 | 14.53 | 1.1167 | 0.1203 | 15/15 |
 
-Optimized LLM calls: 6/15.
+Optimized LLM calls: 3/15.
 Benchmark spacing: 6.0s outside each answer timer. Answer latency includes any HTTP retries and their waits.
-baseline: median latency 0.7566s; total retry wait 0.000s; HTTP attempts 15.
-optimized: median latency 0.0019s; total retry wait 0.000s; HTTP attempts 6.
+baseline: median latency 0.6556s; total retry wait 0.000s; HTTP attempts 15.
+optimized: median latency 0.0008s; total retry wait 0.000s; HTTP attempts 3.
+Grading method: AI-assisted rubric review.
+These are assistant-assigned grades, not independent human grades. Candidate review is pending. See eval/grading_rationale.md for each decision.
+Questions worse than baseline: none in this test set.
 <!-- RESULTS:END -->
 
 Cost formula:
@@ -92,7 +95,7 @@ Zero-call answers count in the averages with zero billed tokens. USD_INR=88 is a
 
 Latency uses a monotonic timer. The baseline retains the starter's timing boundary (after KB loading); optimized timing includes routing/retrieval. Index construction happens at import, so neither value measures process startup. The fresh benchmark alternates baseline and optimized per question and waits six seconds between answers to reduce account-level token-rate interference. This benchmark spacing is outside answer latency; actual HTTP retry waits remain inside it and are also reported separately. Median latency and HTTP attempt counts supplement the PDF's required mean. Network variation and this small, development-used sample limit generalization. Historical unpaced latency is not directly comparable to the fresh paced run.
 
-Do not claim equal or better quality until the answers have been manually graded. Keyword routing may miss paraphrases, retrieval can drop relevant facts, and a medical keyword list is not a complete safety classifier. The same author supplied the KB and questions, which can bias the 15-question evaluation.
+The good-answer counts are explicitly AI-assisted judgments against the fixed rubric, not independent human validation. Keyword routing may miss paraphrases, retrieval can drop relevant facts, and a medical keyword list is not a complete safety classifier. The same author supplied the KB and questions, which can bias the 15-question evaluation.
 
 ## Dubai bonus
 
@@ -104,7 +107,7 @@ Expand the evaluation with independently written support questions and mixed int
 
 ## Remaining submission work
 
-- Review all 30 fresh Groq answers in eval/grading_sheet.md using the unchanged rubric. eval/review_notes.md identifies improvements and remaining ambiguities; fill eval/grades.json with your own grades, then publish with --reuse --write-readme.
-- Review AI_NOTES.md and supply one genuine personal decision against an AI suggestion.
-- Export the actual AI session history into ai-logs/; the included export contains the current conversation messages.
+- Review the AI-assisted grades and their reasoning in eval/grading_rationale.md; the required result table is populated, but the candidate has not independently reviewed it.
+- Review AI_NOTES.md and explain your actual reason for switching providers instead of adding OpenAI credits. The choice is documented; its personal motivation is not invented.
+- Genuine available messages and follow-up excerpts are in ai-logs/. Add the unavailable original project-generation export if you have it; no missing history has been reconstructed.
 - For the overall assignment, also complete Part A or C and submit the GitHub link and a maximum five-minute demo showing the Part B results and one AI mistake. This repository work covers Part B.

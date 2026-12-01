@@ -201,6 +201,11 @@ def main():
         lines += [f"{name}: median latency {s['median_latency']:.4f}s; total retry wait {s['retry_wait']:.3f}s; "
                   f"HTTP attempts {s['http_attempts']}."]
     if not any(s["pending"] for s in summaries.values()):
+        method = grades.get("method", "manual")
+        lines += [f"Grading method: {method}."]
+        if method == "AI-assisted rubric review":
+            lines += ["These are assistant-assigned grades, not independent human grades. Candidate review is pending. "
+                      "See eval/grading_rationale.md for each decision."]
         worse = [str(i+1) for i, (b, o) in enumerate(zip(grades["baseline"], grades["optimized"])) if b and not o]
         lines += ["Questions worse than baseline: " + (", ".join(worse) if worse else "none in this test set") + "."]
     report = "\n".join(lines) + "\n"

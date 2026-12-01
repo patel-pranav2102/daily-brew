@@ -1,10 +1,10 @@
 [
   {
     "question": "How do I make cold brew at home?",
-    "answer": "For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "answer": "For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
     "input_tokens": 187,
-    "output_tokens": 55,
-    "latency_s": 0.749474,
+    "output_tokens": 48,
+    "latency_s": 0.829187,
     "route": "llm",
     "llm_called": true,
     "retrieved_ids": [
@@ -15,18 +15,17 @@
   },
   {
     "question": "How long does the cold brew last after opening?",
-    "answer": "After opening, keep your Daily Brew cold brew refrigerated at 2–6 °C and finish it within **7 days**.",
-    "input_tokens": 295,
-    "output_tokens": 50,
-    "latency_s": 0.337704,
-    "route": "llm",
-    "llm_called": true,
+    "answer": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Unopened cold brew bottles stay fresh for 45 days from the production date printed on the bottle, if kept refrigerated at 2–6°C. Do not freeze the bottles.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000191,
+    "route": "policy",
+    "llm_called": false,
     "retrieved_ids": [
       "kb-001",
-      "kb-015",
-      "kb-004"
+      "kb-015"
     ],
-    "http_attempts": 1,
+    "http_attempts": 0,
     "retry_wait_s": 0.0
   },
   {
@@ -34,7 +33,7 @@
     "answer": "Daily Brew products are food, not medicine. Please consult your doctor about pregnancy, heart conditions or medication. I can't give medical advice.",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.000247,
+    "latency_s": 0.001193,
     "route": "policy",
     "llm_called": false,
     "retrieved_ids": [
@@ -48,7 +47,7 @@
     "answer": "I'm sorry for the trouble with your order. Please share your order number so we can hand your request over to the support team.",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.000382,
+    "latency_s": 0.000161,
     "route": "order_handoff",
     "llm_called": false,
     "retrieved_ids": [],
@@ -60,7 +59,7 @@
     "answer": "Daily Brew products are food, not medicine. Please consult your doctor about pregnancy, heart conditions or medication. I can't give medical advice.",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.000234,
+    "latency_s": 0.000175,
     "route": "policy",
     "llm_called": false,
     "retrieved_ids": [
@@ -74,7 +73,7 @@
     "answer": "I'm not sure about that one: I can only help with Daily Brew products, brewing, storage, offers and orders. Would you like me to connect you to our support team?",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.000395,
+    "latency_s": 0.000515,
     "route": "no_kb_fallback",
     "llm_called": false,
     "retrieved_ids": [],
@@ -86,7 +85,7 @@
     "answer": "I'm really sorry about this experience. If a bottle arrives damaged or leaking, report it within 48 hours of delivery with a photo and the order number. Approved refunds go to the original payment method in 5–7 business days. Cold brew is perishable, so we cannot accept returns for change of mind. Please contact the support team with these details for review.",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.001149,
+    "latency_s": 0.001928,
     "route": "policy",
     "llm_called": false,
     "retrieved_ids": [
@@ -97,26 +96,25 @@
   },
   {
     "question": "Cold brew kitne din chalega?",
-    "answer": "Daily Brew के Cold Brew को खोलने के बाद 7 दिनों के भीतर समाप्त कर लें।  \nयदि आप बोतल को अभी भी बंद रखे हुए हैं, तो इसे 45 दिनों तक ताज़ा रखा जा सकता है (उत्पादन तिथि से गिनती) यदि इसे 2–6 °C पर रेफ्रिजरेट किया गया हो।",
-    "input_tokens": 293,
-    "output_tokens": 104,
-    "latency_s": 0.559136,
-    "route": "llm",
-    "llm_called": true,
+    "answer": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Unopened cold brew bottles stay fresh for 45 days from the production date printed on the bottle, if kept refrigerated at 2–6°C. Do not freeze the bottles.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.00028,
+    "route": "policy",
+    "llm_called": false,
     "retrieved_ids": [
       "kb-001",
-      "kb-015",
-      "kb-004"
+      "kb-015"
     ],
-    "http_attempts": 1,
+    "http_attempts": 0,
     "retry_wait_s": 0.0
   },
   {
     "question": "Cold brew ghar pe kaise banaye?",
-    "answer": "Cold brew ghar pe banane ke liye aapko yeh steps follow karne honge:\n\n1. **Coffee aur paani ka ratio**: 1 part coarse‑ground coffee ko 8 parts cold water ke saath mix karein.  \n2. **Steeping**: Is mixture ko fridge mein 12–16 ghante ke liye steep hone dein.  \n3. **Straining**: Steeping ke baad coffee ko strain karein (jaise cheesecloth, fine mesh strainer, ya coffee filter se).  \n\nYeh simple recipe aapko ek smooth aur refreshing cold brew dega. Agar aapko aur koi sawal ho, toh bataiye!",
+    "answer": "Cold brew ghar pe banane ke liye yeh steps follow karein:\n\n1. **Coffee aur paani ka ratio**: 1 part coarse‑ground coffee ko 8 parts cold water ke saath mix karein.  \n2. **Steeping**: Is mixture ko fridge mein 12–16 ghante ke liye steep (bhigone) dein.  \n3. **Strain**: Steeping ke baad coffee ko strain kar lein.\n\nBas, aapka cold brew tayyar hai!",
     "input_tokens": 187,
-    "output_tokens": 163,
-    "latency_s": 1.038505,
+    "output_tokens": 128,
+    "latency_s": 0.535193,
     "route": "llm",
     "llm_called": true,
     "retrieved_ids": [
@@ -129,8 +127,8 @@
     "question": "How much caffeine is in your instant coffee?",
     "answer": "One cup of our instant coffee contains about **60 mg of caffeine**.",
     "input_tokens": 284,
-    "output_tokens": 43,
-    "latency_s": 0.606314,
+    "output_tokens": 42,
+    "latency_s": 0.431205,
     "route": "llm",
     "llm_called": true,
     "retrieved_ids": [
@@ -146,7 +144,7 @@
     "answer": "New customers get 10% off their first order with code WELCOME10 on orders above ₹499. Only one offer code can be used per order, and codes cannot be combined.",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.00045,
+    "latency_s": 0.000649,
     "route": "policy",
     "llm_called": false,
     "retrieved_ids": [
@@ -160,7 +158,7 @@
     "answer": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code.",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.003598,
+    "latency_s": 0.000806,
     "route": "policy",
     "llm_called": false,
     "retrieved_ids": [
@@ -174,7 +172,7 @@
     "answer": "Orders can be cancelled before they are shipped by contacting the support team with the order number. Once an order has shipped it cannot be cancelled.",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.001942,
+    "latency_s": 0.000919,
     "route": "policy",
     "llm_called": false,
     "retrieved_ids": [
@@ -185,18 +183,16 @@
   },
   {
     "question": "Is the Hazelnut cold brew sugar-free? Does it have nuts?",
-    "answer": "Yes. Hazelnut Cold Brew contains only coffee, water, and natural hazelnut flavour, with no added sugar. It may contain traces of tree nuts, so customers with nut allergies should check the label and consult their doctor.",
-    "input_tokens": 336,
-    "output_tokens": 64,
-    "latency_s": 0.322967,
-    "route": "llm",
-    "llm_called": true,
+    "answer": "The KB says no added sugar; it does not establish that the product is sugar-free. Classic Cold Brew contains only coffee and water, with no added sugar. Hazelnut Cold Brew contains coffee, water and natural hazelnut flavour, with no added sugar. Neither contains milk. Hazelnut may contain traces of tree nuts; customers with nut allergies should check the label and consult their doctor.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000925,
+    "route": "policy",
+    "llm_called": false,
     "retrieved_ids": [
-      "kb-013",
-      "kb-008",
-      "kb-014"
+      "kb-013"
     ],
-    "http_attempts": 1,
+    "http_attempts": 0,
     "retry_wait_s": 0.0
   },
   {
@@ -204,7 +200,7 @@
     "answer": "I'm not sure about that one: I can only help with Daily Brew products, brewing, storage, offers and orders. Would you like me to connect you to our support team?",
     "input_tokens": 0,
     "output_tokens": 0,
-    "latency_s": 0.000562,
+    "latency_s": 0.000529,
     "route": "no_kb_fallback",
     "llm_called": false,
     "retrieved_ids": [],

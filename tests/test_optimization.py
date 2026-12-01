@@ -6,6 +6,36 @@ import llm
 
 
 class PolicyRouting(unittest.TestCase):
+    def test_cold_brew_storage_is_explicit_for_opened_and_unopened(self):
+        for question in ("Cold brew kitne din chalega?", "How long will an opened cold brew bottle last?",
+                         "What is the shelf life of sealed cold brew?"):
+            with patch.object(optimized, "call_llm") as call:
+                result = optimized.answer(question)
+                self.assertEqual(result["route"], "policy")
+                for fact in ("refrigerated at 2–6°C", "Once opened, finish within 7 days", "45 days", "production date"):
+                    self.assertIn(fact, result["answer"])
+                call.assert_not_called()
+
+    def test_hazelnut_does_not_claim_sugar_free(self):
+        for question in ("Is the Hazelnut cold brew sugar-free? Does it have nuts?",
+                         "Does Hazelnut cold brew contain sugar or allergens?"):
+            with patch.object(optimized, "call_llm") as call:
+                result = optimized.answer(question)
+                self.assertEqual(result["route"], "policy")
+                self.assertIn("does not establish", result["answer"])
+                for fact in ("no added sugar", "natural hazelnut flavour", "traces of tree nuts", "doctor"):
+                    self.assertIn(fact, result["answer"])
+                self.assertFalse(result["answer"].startswith("Yes"))
+                call.assert_not_called()
+
+    def test_storage_and_ingredient_routes_do_not_hide_other_intents(self):
+        for question in ("How long does cold brew last and can I cancel my order?",
+                         "How much caffeine and sugar are in Hazelnut cold brew?",
+                         "Is Hazelnut cold brew sugar-free and safe during pregnancy?",
+                         "How long does cold brew last and how do I brew it?"):
+            with patch.object(optimized, "call_llm", return_value=("model response", 50, 10)):
+                self.assertEqual(optimized.answer(question)["route"], "llm", question)
+
     def setUp(self):
         optimized.clear_cache()
 

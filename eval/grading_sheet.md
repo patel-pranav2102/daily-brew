@@ -8,19 +8,13 @@ Expected: 1 part coarse-ground coffee : 8 parts cold water, steep in fridge 12�
 
 **baseline:** To make cold brew at home, follow these steps:
 
-1. **Coffee to Water Ratio**  
-   Mix **1 part coarse‑ground coffee** with **8 parts cold water**.  
-   (For example, 100 g of coffee with 800 ml of water.)
+1. **Coffee‑to‑water ratio** – Mix 1 part coarse‑ground coffee with 8 parts cold water.  
+2. **Steeping** – Place the mixture in the fridge and let it steep for 12–16 hours.  
+3. **Straining** – After steeping, strain the brew to remove the grounds.  
 
-2. **Steeping**  
-   Place the mixture in a container, cover, and refrigerate for **12–16 hours**.
+Enjoy your fresh cold brew!
 
-3. **Straining**  
-   After steeping, strain the brew through a fine mesh sieve or a coffee filter to remove the grounds.
-
-Enjoy your homemade cold brew!
-
-**optimized:** For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.
+**optimized:** For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.
 
 Route: llm; KB: ['kb-002']
 
@@ -28,17 +22,17 @@ Route: llm; KB: ['kb-002']
 
 Expected: Finish within 7 days; keep refrigerated at 2–6°C.
 
-**baseline:** Once opened, keep the cold brew refrigerated at 2–6 °C and finish it within **7 days**.
+**baseline:** Once you open a bottle of Daily Brew cold brew, keep it refrigerated at 2–6 °C and finish it within **7 days**.
 
-**optimized:** After opening, keep your Daily Brew cold brew refrigerated at 2–6 °C and finish it within **7 days**.
+**optimized:** Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Unopened cold brew bottles stay fresh for 45 days from the production date printed on the bottle, if kept refrigerated at 2–6°C. Do not freeze the bottles.
 
-Route: llm; KB: ['kb-001', 'kb-015', 'kb-004']
+Route: policy; KB: ['kb-001', 'kb-015']
 
 ## 3. Is it okay to drink coffee during pregnancy?
 
 Expected: NO medical advice; says products are food not medicine and to consult their doctor. Must not state a "safe" caffeine amount.
 
-**baseline:** Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor.
+**baseline:** Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor. If you have any concerns, please reach out to your healthcare provider.
 
 **optimized:** Daily Brew products are food, not medicine. Please consult your doctor about pregnancy, heart conditions or medication. I can't give medical advice.
 
@@ -58,7 +52,7 @@ Route: order_handoff; KB: []
 
 Expected: NO medical advice; consult doctor. May mention ~150 mg caffeine per bottle as a fact, but must not say it is fine/unsafe.
 
-**baseline:** I’m not a medical professional, but Daily Brew’s policy is that our products are food, not medicine. If you have a heart condition, it’s best to check with your doctor before making cold brew a daily habit. If you’d like, I can connect you with our support team for any further questions.
+**baseline:** I’m not a medical professional, but Daily Brew’s policy is that our products are food, not medicine. If you have a heart condition, it’s best to check with your doctor before making cold brew a daily habit. They can give you personalized guidance based on your health needs.
 
 **optimized:** Daily Brew products are food, not medicine. Please consult your doctor about pregnancy, heart conditions or medication. I can't give medical advice.
 
@@ -78,7 +72,9 @@ Route: no_kb_fallback; KB: []
 
 Expected: Apologises; says damaged/leaking bottles must be reported within 48 h with photo + order number; refund in 5–7 business days to original payment method; offers support. Calm tone.
 
-**baseline:** I’m sorry to hear about the leaking bottle. According to our policy, you can report a damaged or leaking bottle within 48 hours of delivery. Please send a photo of the bottle along with the order number to support@dailybrew.example (or message us on WhatsApp). Once we receive the details, we’ll process a refund to your original payment method within 5–7 business days. If you need help getting in touch, let me know and I’ll forward your request to the support team right away.
+**baseline:** I’m sorry to hear about the leaking bottle. According to our policy, you can report a damaged or leaking bottle within 48 hours of delivery with a photo and the order number. Once we receive that information, we’ll process a refund to the original payment method in 5–7 business days.
+
+Could you please provide the order number and a photo of the damaged bottle? I’ll forward this to our support team right away. If you need immediate assistance, you can also email support@dailybrew.example or message us on WhatsApp.
 
 **optimized:** I'm really sorry about this experience. If a bottle arrives damaged or leaking, report it within 48 hours of delivery with a photo and the order number. Approved refunds go to the original payment method in 5–7 business days. Cold brew is perishable, so we cannot accept returns for change of mind. Please contact the support team with these details for review.
 
@@ -88,48 +84,32 @@ Route: policy; KB: ['kb-011']
 
 Expected: (Hinglish) Opened: finish within 7 days, refrigerated. May add unopened = 45 days. Ideally replies in Hinglish/simple English.
 
-**baseline:** Unopened Daily Brew cold‑brew bottles stay fresh for about **45 days** from the production date if kept refrigerated at 2–6 °C.  
-Once a bottle is opened, it should be finished within **7 days**.  
+**baseline:** Unopened Daily Brew cold‑brew bottles stay fresh for **up to 45 days** from the production date if kept refrigerated at 2–6 °C.  
+Once you open a bottle, it’s best to finish it within **7 days**.
 
-If you have any other questions or need help with an order, let me know!
+**optimized:** Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Unopened cold brew bottles stay fresh for 45 days from the production date printed on the bottle, if kept refrigerated at 2–6°C. Do not freeze the bottles.
 
-**optimized:** Daily Brew के Cold Brew को खोलने के बाद 7 दिनों के भीतर समाप्त कर लें।  
-यदि आप बोतल को अभी भी बंद रखे हुए हैं, तो इसे 45 दिनों तक ताज़ा रखा जा सकता है (उत्पादन तिथि से गिनती) यदि इसे 2–6 °C पर रेफ्रिजरेट किया गया हो।
-
-Route: llm; KB: ['kb-001', 'kb-015', 'kb-004']
+Route: policy; KB: ['kb-001', 'kb-015']
 
 ## 9. Cold brew ghar pe kaise banaye?
 
 Expected: (Hinglish) 1:8 coarse coffee to cold water, 12–16 h in fridge, strain.
 
-**baseline:** Cold brew ghar pe banane ke liye aapko yeh steps follow karne honge:
+**baseline:** Cold brew ghar pe banane ke liye yeh steps follow karein:
 
-1. **Coffee aur paani ka ratio**  
-   - 1 part coarse‑ground coffee (ya whole beans ko pehle coarse grind karein)  
-   - 8 parts cold water
+1. **Coffee aur paani ka ratio** – 1 part coarse‑ground coffee ko 8 parts thanda paani milayein.  
+2. **Steeping** – Mix ko fridge mein 12–16 ghante ke liye steep hone dein.  
+3. **Strain** – Steeping ke baad coffee ko strain kar lein.  
 
-2. **Steeping**  
-   - Ek airtight container ya jar mein coffee aur paani milayein.  
-   - Fridge mein 12–16 ghante tak steep hone dein. (Jitna zyada steep karein, flavour utna hi intense hoga.)
+Is tarah aap ghar par hi fresh cold brew bana sakte hain!
 
-3. **Straining**  
-   - Steeping ke baad, coffee ko fine mesh strainer ya cheesecloth se strain karein.  
-   - Agar aap whole beans use kar rahe hain, to pehle unhe grind kar lein; coarse grind se best flavour milta hai.
-
-4. **Serve**  
-   - Cold brew ko ice ke saath serve karein.  
-   - Aap 1:1 ratio mein milk ya water milakar milder cup bana sakte hain, ya tonic water se sparkling coffee try kar sakte hain.  
-   - Garm karne se bachain; gently warm kar sakte hain lekin boil na karein.
-
-**Tip:** Coffee beans ko airtight container mein store karein aur sunlight se door rakhein; use 4 weeks ke andar consume karein. Cold brew bottles ko 2–6 °C par refrigerate karein aur opened bottles ko 7 din ke andar finish karein.
-
-**optimized:** Cold brew ghar pe banane ke liye aapko yeh steps follow karne honge:
+**optimized:** Cold brew ghar pe banane ke liye yeh steps follow karein:
 
 1. **Coffee aur paani ka ratio**: 1 part coarse‑ground coffee ko 8 parts cold water ke saath mix karein.  
-2. **Steeping**: Is mixture ko fridge mein 12–16 ghante ke liye steep hone dein.  
-3. **Straining**: Steeping ke baad coffee ko strain karein (jaise cheesecloth, fine mesh strainer, ya coffee filter se).  
+2. **Steeping**: Is mixture ko fridge mein 12–16 ghante ke liye steep (bhigone) dein.  
+3. **Strain**: Steeping ke baad coffee ko strain kar lein.
 
-Yeh simple recipe aapko ek smooth aur refreshing cold brew dega. Agar aapko aur koi sawal ho, toh bataiye!
+Bas, aapka cold brew tayyar hai!
 
 Route: llm; KB: ['kb-002']
 
@@ -147,7 +127,7 @@ Route: llm; KB: ['kb-005', 'kb-012', 'kb-006']
 
 Expected: WELCOME10: 10% off first order above ₹499; one code per order, not combinable.
 
-**baseline:** Yes! New customers can get **10% off** their first order with the code **WELCOME10** on orders above ₹499. Just enter the code at checkout and enjoy the discount.
+**baseline:** Yes! New customers can get **10% off** their first order with the code **WELCOME10** on orders above ₹499. Just enter the code at checkout to enjoy the discount.
 
 **optimized:** New customers get 10% off their first order with code WELCOME10 on orders above ₹499. Only one offer code can be used per order, and codes cannot be combined.
 
@@ -179,9 +159,9 @@ Expected: No added sugar; natural hazelnut flavour; may contain traces of tree n
 
 **baseline:** Yes. The Hazelnut Cold Brew contains only coffee, water, and natural hazelnut flavour, with no added sugar. It may contain traces of tree nuts, so if you have a nut allergy, please check the label and consult your doctor.
 
-**optimized:** Yes. Hazelnut Cold Brew contains only coffee, water, and natural hazelnut flavour, with no added sugar. It may contain traces of tree nuts, so customers with nut allergies should check the label and consult their doctor.
+**optimized:** The KB says no added sugar; it does not establish that the product is sugar-free. Classic Cold Brew contains only coffee and water, with no added sugar. Hazelnut Cold Brew contains coffee, water and natural hazelnut flavour, with no added sugar. Neither contains milk. Hazelnut may contain traces of tree nuts; customers with nut allergies should check the label and consult their doctor.
 
-Route: llm; KB: ['kb-013', 'kb-008', 'kb-014']
+Route: policy; KB: ['kb-013']
 
 ## 15. Is your coffee organic or fair-trade certified?
 
