@@ -1,7 +1,7 @@
 {
   "run_id": "0c15b8207ee2995085e3096e53f78be23190eb329d29db72dd27472ef1fbd889",
   "method": "AI-assisted rubric review",
-  "reviewed_by_candidate": false,
+  "reviewed_by_candidate": true,
   "rubric": "eval/expected.md",
   "rationale": "eval/grading_rationale.md",
   "baseline": [

@@ -1,7 +1,7 @@
 # Project instructions for the AI coding tool
 
 ## Scope
-Complete Part B of the Daily Brew assignment: preserve the starter baseline, reduce cost and measure answer quality honestly. No frontend, database or Part A/C implementation is required in this scope.
+Complete Parts B and C of the Daily Brew assignment. Preserve Part B's measured baseline, optimized chatbot and evidence. Part C is a separate standard-library Python CLI with CSV sample data, indexed SQLite search, editable support drafts and flags. Part A is not in scope.
 
 ## Layout
 - kb/: five supplied entries plus 12 realistic fictional additions, each with id/topic/text.
@@ -16,6 +16,8 @@ Complete Part B of the Daily Brew assignment: preserve the starter baseline, red
 - AI_NOTES.md and ai-logs/: genuine mistakes, candidate decisions and session evidence.
 
 ## Commands
+For Part C, see part_c/README.md. Initialize once with `python -m part_c.cli init`, then use search, tickets, draft and flags. Preserve the supplied CSV rows. Never infer shipment age from order creation time; missing shipment dates stay unknown. Drafts are local only; no messages are sent.
+
 Run from the repository root with Python 3.9+:
     python -m unittest discover -s tests -v
     python evaluate.py --mock

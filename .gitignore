@@ -1,4 +1,7 @@
 .env
 __pycache__/
 *.pyc
+part_c/data/*.sqlite3
+part_c/data/*.sqlite3-*
 eval/mock/
+output/

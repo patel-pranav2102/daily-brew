@@ -1,4 +1,18 @@
-# Brew Buddy - Part B
+# Brew Buddy - Parts B and C
+
+## Part C support tool
+
+Part C is implemented separately in [part_c/README.md](part_c/README.md), with 1,000 fictional orders, indexed SQLite search by phone/order/AWB, open-ticket suggestions, editable saved drafts and required flags. The guide explains setup, sample commands and scaling to 1 lakh orders.
+
+```powershell
+python -m part_c.cli init
+python -m part_c.cli search DL883201
+python -m part_c.cli tickets
+python -m part_c.cli draft T501
+python -m part_c.cli flags --as-of 2026-12-02T12:00:00
+```
+
+Initialize once; subsequent commands reuse the local database. Part C needs no API key and makes no external calls. The Part B implementation and saved measurements below are unchanged by this addition.
 
 Daily Brew is the fictional coffee brand in the assignment. This project builds on the supplied full-knowledge-base baseline and compares it with grounded policy replies, BM25 retrieval, fixed handoffs and an exact-question cache.
 
@@ -110,4 +124,4 @@ Expand the evaluation with independently written support questions and mixed int
 - Review the AI-assisted grades and their reasoning in eval/grading_rationale.md; the required result table is populated, but the candidate has not independently reviewed it.
 - Review AI_NOTES.md and explain your actual reason for switching providers instead of adding OpenAI credits. The choice is documented; its personal motivation is not invented.
 - Genuine available messages and follow-up excerpts are in ai-logs/. Add the unavailable original project-generation export if you have it; no missing history has been reconstructed.
-- For the overall assignment, also complete Part A or C and submit the GitHub link and a maximum five-minute demo showing the Part B results and one AI mistake. This repository work covers Part B.
+- Part C is now included; Part A is not required when submitting B + C. Submit the GitHub link and a maximum five-minute demo showing the tool, Part B results and one AI mistake you verified.
